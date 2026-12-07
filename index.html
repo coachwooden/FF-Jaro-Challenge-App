@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#E30613">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Jaro Challenge</title>
+<link rel="icon" href="logo.png">
 <link rel="manifest" href='data:application/manifest+json,{"name":"Jaro Challenge","short_name":"Jaro","display":"standalone","start_url":".","background_color":"white","theme_color":"red"}'>
 <style>
 :root{--bg:#F4F6F9;--card:#fff;--tx:#111827;--mut:#6b7280;--ln:#e5e7eb;--r:#E30613;--g:#10B981;--a:#F59E0B;--sh:0 4px 16px #1118270f;--out:#dfe3ea}
@@ -67,7 +68,7 @@ nav .on{color:var(--r);background:#E3061314}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:70;pointer-events:none}#toast.show{opacity:1}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbwUTHAYhaFWKrVad-tVkwVKtyLOWi8F3Wh_9gCzSFPVIawXpqYH4sMtA7CIkRpDXOB4/exec'; // <-- klistra in din Apps Script webbapp-URL
+const API='https://script.google.com/macros/s/AKfycbwhGzBqjPVXueGOQpnSEnYfNG65OnQBBRudr8ipMI5Mm-lRQ5sHPYUFo5fDuqnq2SV70Q/exec'; // <-- klistra in din Apps Script webbapp-URL
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gv=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -154,11 +155,11 @@ const tg=id=>{open[id]=!open[id];render()};
 function sgoal(n){sv('wg',n);render()}
 function dip(i,j){dipl=[i,j];render()}
 
-function topBar(){return `<div class=top><span class=logo>⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
+function topBar(){return `<div class=top><span class=logo><img src="logo.png" style="height:26px;vertical-align:middle;margin-right:6px">⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
 function vLogin(){
   if(!B)return `<div class=card>${esc(err)||'⏳'}<button class=plus onclick="location.reload()">↻</button></div>`;
   const ts=Object.keys(B.jer).sort((a,b)=>a-b);
-  let h=`<div class=hero><h1>JARO</h1><small>${t('team')}</small></div><div class=chips>${ts.map(k=>`<button class="chip ${team===k?'on':''}" onclick="pickT('${k}')">${tl(k)}</button>`).join('')}</div>`;
+  let h=`<div class=hero><img src="logo.png" style="width:76px;height:76px;object-fit:contain;margin-bottom:8px"><h1>JARO</h1><small>${t('team')}</small></div><div class=chips>${ts.map(k=>`<button class="chip ${team===k?'on':''}" onclick="pickT('${k}')">${tl(k)}</button>`).join('')}</div>`;
   if(team){h+=`<div class=hero style="padding:4px"><small>${t('shirt')}</small></div><div class=shg>${B.jer[team].map(a=>`<button class="sh ${sel===a[0]?'on':''}" onclick="pickS(${a[0]})">${shirt(a[0])}</button>`).join('')}</div>`;
     if(sel!=null){const x=B.jer[team].find(a=>a[0]===sel);h+=`<div class=card style="margin-top:12px"><small>${x&&x[1]?t('pin'):t('pinN')}</small><input id=pn type=password inputmode=numeric maxlength=4 placeholder="••••" onkeydown="if(event.key==='Enter')login()"><button class=plus onclick="login()">${t('go')}</button></div>`}}
   return h}
