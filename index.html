@@ -1,217 +1,133 @@
 <!DOCTYPE html>
-<html lang="sv" data-th="light"><head>
-<meta charset="utf-8">
+<html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#E30613">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Jaro Challenge</title>
 <link rel="icon" href="logo.png">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Jaro Challenge","short_name":"Jaro","display":"standalone","start_url":".","background_color":"white","theme_color":"red"}'>
 <style>
-:root{--bg:#F4F6F9;--card:#fff;--tx:#111827;--mut:#6b7280;--ln:#e5e7eb;--r:#E30613;--g:#10B981;--a:#F59E0B;--sh:0 4px 16px #1118270f;--out:#dfe3ea}
-[data-th=dark]{--bg:#0B0F17;--card:#151B27;--tx:#F3F4F6;--mut:#9CA3AF;--ln:#263042;--sh:0 4px 16px #0008;--out:#05070b}
+:root{--bg:#090A0F;--tx:#fff;--mu:#9aa3b2;--gl:rgba(255,255,255,.06);--bd:rgba(255,255,255,.14);--r:#E30613;--gold:#FFC83D}
+[data-th=light]{--bg:#F4F6F9;--tx:#111827;--mu:#5b6473;--gl:rgba(255,255,255,.8);--bd:rgba(0,0,0,.13)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--out);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx)}
-#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding:0 12px 90px;box-shadow:0 0 40px #0003}
-.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 0 8px}
-.lang button,.ic{border:0;background:var(--card);color:var(--mut);font-weight:800;font-size:12px;padding:7px 10px;box-shadow:var(--sh);cursor:pointer}
-.lang button:first-child{border-radius:10px 0 0 10px}.lang button:last-child{border-radius:0 10px 10px 0}
-.lang .on{background:var(--r);color:#fff}.ic{border-radius:10px;margin-left:6px}
-.logo{font-weight:900;letter-spacing:1px;color:var(--r)}
-.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-.big{font-size:28px;font-weight:900}small{color:var(--mut)}
-.greet{border-left:5px solid var(--r)}
-.hero{text-align:center;padding:20px 0}.hero h1{margin:0;color:var(--r);font-size:30px;letter-spacing:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-.chip{border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer}
-.chip.on{background:var(--r);border-color:var(--r);color:#fff}
-.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sh{background:var(--card);border:2px solid transparent;border-radius:16px;padding:6px;box-shadow:var(--sh);cursor:pointer}.sh.on{border-color:var(--r)}
-.sh i{display:block;font-size:10px;color:var(--mut);font-style:normal}
-input,select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px;margin:6px 0}
-.hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hdr b{font-size:18px}
-.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--r);border-radius:9px;transition:width .5s}
-.acc{display:flex;align-items:center;gap:12px;cursor:pointer}.acc b{flex:1}
-.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--r) var(--p),var(--ln) 0);display:grid;place-items:center}
-.ring span{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
-.lv{border-radius:16px;padding:12px;margin-top:10px;border:2px solid var(--ln)}
-.lv .lh{display:flex;justify-content:space-between;align-items:center}
-.NICE{border-color:var(--g)}.NICE .bar i{background:var(--g)}.NICE b{color:var(--g)}
-.WOW{border-color:var(--a)}.WOW .bar i{background:var(--a)}.WOW b{color:var(--a)}
-.PRO{background:#111827;border:2px solid #111827;border-left:6px solid var(--r);color:#fff}.PRO .bar{background:#374151}.PRO b{color:#fff}.PRO small{color:#9CA3AF}
-.bt{display:flex;gap:8px;margin-top:8px}
-.plus{flex:1;border:0;border-radius:14px;background:var(--r);color:#fff;font-weight:900;font-size:15px;padding:14px;cursor:pointer;text-align:center;text-decoration:none;display:block}
-.plus:active{transform:scale(.97)}
-.minus{width:48px;border:2px solid var(--ln);background:transparent;color:var(--mut);border-radius:14px;font-size:20px;cursor:pointer}
-.NICE .plus{background:var(--g)}.WOW .plus{background:var(--a)}
-.clock{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--g);transition:color .3s}
-.clock.rest{color:#3b82f6}.clock.low{color:var(--r)}
-.stp,.sp{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0}
-.stp button,.sp button{border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer}
-.wr{display:flex;gap:8px;align-items:center;font-size:13px}.wr input{width:70px;padding:8px}
-.insp{width:64px;height:64px;border-radius:50%;background:#ccc center/cover;border:3px solid var(--r);flex:none}
-.vid{position:relative;padding-top:56%;border-radius:14px;overflow:hidden;margin-top:8px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
-.cal div{padding:6px 0;border-radius:8px;position:relative}.cal .h{color:var(--mut);font-weight:700}.cal .d::after{content:"";position:absolute;left:50%;bottom:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--r)}
-.ms{display:flex;align-items:center;gap:10px;width:100%;background:none;border:2px solid var(--ln);border-radius:14px;padding:10px;margin-top:8px;color:var(--tx);font-size:14px;text-align:left;cursor:pointer}
-.ms.on{border-color:var(--a);background:#F59E0B22}.ms.on::before{content:"🏅"}.ms::before{content:"⚪"}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}
-nav button{flex:1;border:0;background:none;color:var(--mut);font-weight:800;font-size:11px;padding:8px 2px;border-radius:12px;cursor:pointer}nav button span{display:block;font-size:20px}
-nav .on{color:var(--r);background:#E3061314}
-.modal{position:fixed;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.modal>div{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:18px;animation:up .3s}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
-.sm{display:flex;gap:8px}.sm button{flex:1;border:2px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:12px;padding:10px 2px;font-size:12px;font-weight:700;cursor:pointer}.sm .on{border-color:var(--r)}
-.dip{text-align:center;border:6px double #C9A227;border-radius:16px;padding:20px;background:linear-gradient(#fffdf2,#fff6d6);color:#111827}.dip h2{margin:4px;color:var(--r)}
-.cf{position:fixed;left:50%;bottom:120px;z-index:60;pointer-events:none}.cf i{position:absolute;width:8px;height:8px;border-radius:2px;animation:fly .9s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:70;pointer-events:none}#toast.show{opacity:1}
-</style></head><body><div id="app"></div><div id="toast"></div>
+body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100vh;padding:12px 14px 120px;background:radial-gradient(circle at 50% -10%,rgba(227,6,19,.28),transparent 55%)}
+button{font:inherit;color:inherit;cursor:pointer}small{color:var(--mu)}
+.top{display:flex;align-items:center;gap:6px}.top b{flex:1;letter-spacing:1px;color:var(--r)}.top img{height:26px}
+.ic{background:var(--gl);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;backdrop-filter:blur(10px)}
+.ic.on{border-color:var(--r);box-shadow:0 0 12px var(--r)}
+.pr{background:var(--r);border:0;border-radius:14px;padding:12px 20px;color:#fff;font-weight:700;box-shadow:0 0 16px rgba(227,6,19,.6)}
+.card{background:var(--gl);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-top:12px;backdrop-filter:blur(14px)}
+.hero{text-align:center;padding:16px 0}.hero img{width:76px;height:76px;object-fit:contain;margin-bottom:8px}.hero h1{margin:0;color:var(--r);letter-spacing:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.sb{background:none;border:0;padding:0}
+.pc{display:flex;align-items:center;gap:12px}.pc>div{flex:1}.pc img{height:34px}.fire{font-weight:800}
+.rings{display:flex;justify-content:space-around;margin-top:12px}
+.rg{position:relative;width:46px;height:46px;color:#ff4d5a}.rg>svg{position:absolute;inset:0}.rg i{position:absolute;inset:8px}
+.rg i img,.rg i svg{width:100%;height:100%;object-fit:contain}
+.bk{fill:none;stroke:var(--bd);stroke-width:3}.fg{fill:none;stroke:var(--r);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--r))}
+.gd{color:var(--gold)}.gd .fg{stroke:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}.gd i{filter:drop-shadow(0 0 5px var(--gold))}
+.gh{height:3px;border-radius:3px;background:var(--bd);margin:12px 0 4px}.gh i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--r),#ff9aa1);animation:pl 2s infinite}
+.rx{height:14px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0}
+.rx i{display:block;height:100%;background:linear-gradient(90deg,#8a0710,var(--r),#ff6b75);box-shadow:0 0 14px var(--r);animation:pl 2.5s infinite}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ball{position:relative;aspect-ratio:1;border-radius:50%;background:var(--gl);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;animation:fl 3.2s ease-in-out infinite;backdrop-filter:blur(10px);color:var(--r)}
+.ball .bi{width:44%;height:44%}.ball .bi img,.ball .bi svg{width:100%;height:100%;object-fit:contain}
+.ball b{font-size:11px;letter-spacing:1px;color:var(--tx);text-align:center;line-height:1.1}
+.ball.on{border-color:var(--r);box-shadow:0 0 18px var(--r)}
+.ball u{position:absolute;top:2px;right:2px;background:var(--r);color:#fff;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;text-decoration:none;font-weight:700}
+#ov:not(:empty){position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-end}
+.ob{align-self:center;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;color:#fff}
+.ot{position:relative}.oc{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px;border-radius:50%;border:2px solid var(--r);box-shadow:0 0 24px var(--r);display:grid;place-items:center;padding:20px;color:#ff4d5a}
+.oc img,.oc svg{width:100%;height:100%;object-fit:contain}
+.sat{position:absolute;width:72px;height:72px;border-radius:50%;background:rgba(20,22,30,.9);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:10px;line-height:1.15;padding:4px;overflow:hidden;animation:pp .25s}
+.sat.on{border-color:var(--r);box-shadow:0 0 16px var(--r);background:rgba(227,6,19,.3)}
+.sht{width:100%;max-width:480px;background:var(--bg);border-top:1px solid var(--r);border-radius:24px 24px 0 0;padding:18px;text-align:center;max-height:100vh;overflow:auto}
+.sht input{background:var(--gl);border:1px solid var(--bd);border-radius:12px;padding:10px;color:var(--tx);font:inherit;text-align:center;width:130px}
+#pi{width:150px;font-size:26px;letter-spacing:8px}.er{color:var(--r);min-height:1.2em}
+.dw{position:relative;width:240px;height:240px;margin:0 auto;touch-action:none}.dw svg{width:100%;height:100%;touch-action:none}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.dc b{font-size:46px}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;margin:12px 0;flex-wrap:wrap}
+.mb{background:var(--gl);border:1px solid var(--bd);border-radius:12px;padding:6px 8px;font-size:12px}.mb.on{border-color:var(--r);box-shadow:0 0 10px var(--r)}
+.tray{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;background:var(--bg);border-top:1px solid var(--r);z-index:20}.tray b{flex:1}
+#bn:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;background:#1c1f2a;color:#fff;border:1px solid var(--r);border-radius:14px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 0 18px rgba(227,6,19,.5)}
+#bn button{background:none;border:0;color:#ff6b75;font-weight:700}
+@keyframes pl{50%{opacity:.45}}@keyframes fl{50%{transform:translateY(-4px)}}@keyframes pp{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="app"></div><div id="ov"></div><div id="tr"></div><div id="bn"></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbzzyniflH7Dmbxbl9Xw9HJWyw-9PYGswWNaDqftLCjoEKRXVeG7PQEW6FPt4QOhFgSM/exec'; // <-- klistra in din Apps Script webbapp-URL
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const gv=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let lg=+gv('lg',1),th=gv('th','light'),B=null,cfg=null,me=null,pw='',team='',sel=null,rows=[],stars=0,teamMin=0,tab=0,open={},sheet=false,last=null,fin=false,dipl=null,err='';
-let tm={m:5,w:0,r:0,left:0,run:0,iv:null};
-const L={
-tr:['TREENAA','TRÄNA','TRAIN'],dr:['HARJOITUKSET','ÖVNINGAR','DRILLS'],pg:['KEHITYS','UTVECKLING','PROGRESS'],
-team:['Valitse joukkue','Välj lag','Choose team'],shirt:['Valitse pelipaitasi','Välj din tröja','Pick your shirt'],
-pinN:['Valitse 4-numeroinen PIN (ensimmäinen kerta)','Välj en 4-siffrig PIN (första gången)','Choose a 4-digit PIN (first time)'],
-pin:['Anna PIN','Skriv din PIN','Enter your PIN'],go:['Kirjaudu','Logga in','Log in'],out:['Ulos','Logga ut','Log out'],
-trd:['min treenattu','min tränat','min trained'],
-pro:['PRO-taso vastaa kuukausittaista harjoitusmäärää, jolla yltää ammattilaistasolle.','PRO-nivån motsvarar den träningsmängd per månad som krävs för att nå proffsnivå.','PRO level equals the monthly training volume needed to reach pro level.'],
-goalT:['Joukkueen tavoite','Lagmål','Team goal'],done:['valmis','klara','done'],pass:['Harjoitus','Pass','Session'],
-undo:['Kumoa','Ångra','Undo'],quick:['Pikatarkistus (vapaaehtoinen)','Snabbkoll (frivillig)','Quick check (optional)'],
-buddy:['Treenikaveri (paitanro) ⭐','Träningskompis (tröjnummer) ⭐','Training buddy (shirt #) ⭐'],
-work:['Työ (s)','Jobb (s)','Work (s)'],rest:['Lepo (s)','Vila (s)','Rest (s)'],start:['Aloita','Start','Start'],pause:['Tauko','Paus','Pause'],reset:['Nollaa','Nollställ','Reset'],
-logNow:['Aika loppui! Kirjataanko harjoitus?','Tiden är slut! Logga passet?','Time is up! Log the session?'],
-vid:['▶ Katso video','▶ Se video','▶ Watch video'],wg:['Viikkotavoite (treenipäivää)','Veckomål (träningsdagar)','Weekly goal (training days)'],
-sk:['Putki','Streak','Streak'],wk:['vk','v','wk'],ms:['Minä osaan','Jag kan','I can'],dp:['Diplomi','Diplom','Diploma'],
-lock:['🔒 Suorita taso 100 % avataksesi diplomin','🔒 Klara en nivå till 100 % för att låsa upp diplom','🔒 Complete a level to 100% to unlock a diploma'],
-cal:['Treenipäivät','Träningsdagar','Training days'],prt:['Tulosta','Skriv ut','Print'],
-more:['enemmän kuin viime viikolla – jatka samaan!','mer än förra veckan – fortsätt så!','more than last week – keep it up!'],
-less:['viime viikkoon verrattuna – uusi viikko, uusi mahdollisuus!','mot förra veckan – ny vecka, ny chans!','vs last week – new week, new chance!'],
-sess:['Joukkueesi','Ditt lag','Your team']};
-const E=[['⚡ Hyvä fiilis','💦 Raskasta','🔥 Maagista'],['⚡ Pigg/Bra flyt','💦 Tungt/Jobbigt','🔥 Magiskt'],['⚡ Fresh','💦 Tough','🔥 Magical']];
-const PR=[['Hienoa työtä! 💪','Mahtavaa, jatka näin! 🔥'],['Bra jobbat! 💪','Där satt den – kör på! 🔥'],['Great work! 💪','That is how pros do it! 🔥']];
-const t=k=>L[k][lg],tl=k=>['T','F','G'][lg]+k;
-const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const shirt=(n,z)=>`<svg viewBox="0 0 100 100" width="${z||64}" height="${z||64}"><path d="M30 8 L8 24 L17 44 L28 38 L28 92 L72 92 L72 38 L83 44 L92 24 L70 8 Q50 22 30 8Z" fill="#E30613" stroke="#9b0010" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 8 Q50 22 70 8" fill="none" stroke="#fff" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="${n>9?30:38}" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">${n}</text></svg>`;
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
-async function api(a,d={}){
-  if(API.indexOf('http')!==0)throw new Error('Webbapp-URL saknas i index.html');
-  let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify({a,...d})})}catch(e){throw new Error('Ei yhteyttä / Ingen uppkoppling')}
-  const j=await r.json();if(!j.ok)throw new Error(j.error);return j}
-function parse(){
-  const R=B.rows,I=k=>(R.find(r=>r[0]==='INST'&&r[1]===k)||[])[2];
-  cfg={season:String(I('SÄSONG')||'Summer'),greet:String(I('HÄLSNING')||'').trim(),goal:+I('LAGMÅL')||0,
-  cats:R.filter(r=>r[0]==='KAT').map(k=>({id:k[1],n:[k[3],k[2],k[4]],
-   lv:R.filter(r=>r[0]==='NIVÅ'&&r[1]===k[1]).map(r=>({l:r[2],c:+r[3],m:+r[4]})),
-   ex:R.filter(r=>r[0]==='ÖVNING'&&r[1]===k[1]),ms:R.filter(r=>r[0]==='MILSTOLPE'&&r[1]===k[1]).map(r=>r[2])}))}}
-const A=()=>({team,num:me,pin:pw,season:cfg.season});
-const sg=r=>r[7]==='Klar'?1:-1;
-const cnt=(c,l)=>Math.max(0,rows.filter(r=>r[2]===c&&r[3]===l).reduce((a,r)=>a+sg(r),0));
-const total=()=>Math.max(0,rows.filter(r=>r[2]!=='Milstolpe').reduce((a,r)=>a+sg(r)*r[4],0));
-const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x.getTime()};
-const wkOf=ds=>mon(ds+'T12:00:00'),wkS=o=>{const x=new Date(mon(new Date()));x.setDate(x.getDate()-7*o);return x.getTime()};
-const trn=()=>rows.filter(r=>r[2]!=='Milstolpe');
-const wmin=o=>trn().filter(r=>wkOf(r[0])===wkS(o)).reduce((a,r)=>a+sg(r)*r[4],0);
-const wdays=o=>new Set(trn().filter(r=>r[7]==='Klar'&&wkOf(r[0])===wkS(o)).map(r=>r[0])).size;
-function streak(){const G=+gv('wg',0);if(!G)return 0;let o=wdays(0)>=G?0:1,n=0;while(o<80&&wdays(o)>=G){n++;o++}return n}
-function pulse(){const f=document.createElement('div');f.className='cf';f.innerHTML=Array.from({length:16},(_,i)=>`<i style="--x:${(Math.random()-.5)*260}px;--y:${-60-Math.random()*160}px;background:${['#E30613','#10B981','#F59E0B','#fff'][i%4]}"></i>`).join('');document.body.appendChild(f);setTimeout(()=>f.remove(),1000);if(navigator.vibrate)navigator.vibrate(25)}
-
-async function logp(c,l,m,s,quiet){
-  s=s||'Klar';
-  try{const j=await api('log',{...A(),kat:c,niv:l,min:m,s});
-    rows.push([today(),'',c,l,m,'','',s]);teamMin+=s==='Klar'?m:-m;
-    if(s==='Klar'&&!quiet){last={row:j.row,c,l,m,bd:'',ev:''};sheet=true;pulse()}else{sheet=false;if(!quiet)toast('↩ OK')}
-    render()}catch(e){toast(e.message)}}
-const undo=(c,l,m)=>{if(cnt(c,l)>0)logp(c,l,m,'Ångrad')};
-async function meta(){if(!last)return;const b=$('#bd');if(b)last.bd=b.value;try{await api('meta',{...A(),row:last.row,buddy:last.bd,ev:last.ev})}catch(e){toast(e.message)}}
-const setEv=e=>{last.ev=e;meta().then(()=>render())};
-
-// Timer
-const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
-function tmStop(){clearInterval(tm.iv);tm.run=0}
-function tmTick(){tm.left--;const el=tm.m*60-tm.left,c=$('#clk');
-  if(c){c.textContent=fmt(Math.max(0,tm.left));const rest=tm.w&&tm.r&&(el%(tm.w+tm.r))>=tm.w;c.className='clock'+(rest?' rest':'')+(tm.left<=10?' low':'')}
-  if(tm.left<=0){tmStop();tm.left=0;fin=true;if(navigator.vibrate)navigator.vibrate([200,100,200]);render()}}
-function tmGo(){if(tm.run){tmStop()}else{if(!tm.left)tm.left=tm.m*60;tm.run=1;tm.iv=setInterval(tmTick,1000)}render()}
-function tmRst(){tmStop();tm.left=0;render()}
-function tmSet(m){tmStop();tm.m=Math.max(1,Math.min(10,m));tm.left=0;render()}
-function tmW(){tm.w=+$('#tw').value||0;tm.r=+$('#tr').value||0}
-function finLog(){const [c,l,m]=$('#fs').value.split('|');fin=false;logp(c,l,+m)}
-
-function setL(i){lg=i;sv('lg',i);render()}
-function setTh(){th=th==='dark'?'light':'dark';sv('th',th);render()}
-function pickT(k){team=k;sel=null;render()}
-function pickS(n){sel=n;render();const p=$('#pn');if(p)p.focus()}
-async function enter(){const j=await api('state',{team,num:sel,pin:pw,season:cfg.season});rows=j.rows;stars=j.stars;teamMin=j.teamMin;me=sel;sv('sess',JSON.stringify({team,num:me,pin:pw}))}
-async function login(){const p=$('#pn').value;if(!/^\d{4}$/.test(p))return toast('PIN = 4');
-  try{const x=B.jer[team].find(a=>a[0]===sel);if(x&&!x[1]){await api('setpin',{team,num:sel,pin:p});x[1]=true}pw=p;await enter();render()}catch(e){toast(e.message)}}
-function logout(){sv('sess','');me=null;pw='';rows=[];sel=null;render()}
-const tg=id=>{open[id]=!open[id];render()};
-function sgoal(n){sv('wg',n);render()}
-function dip(i,j){dipl=[i,j];render()}
-
-function topBar(){return `<div class=top><span class=logo><img src="logo.png" style="height:26px;vertical-align:middle;margin-right:6px">⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
-function vLogin(){
-  if(!B)return `<div class=card>${esc(err)||'⏳'}<button class=plus onclick="location.reload()">↻</button></div>`;
-  const ts=Object.keys(B.jer).sort((a,b)=>a-b);
-  let h=`<div class=hero><img src="logo.png" style="width:76px;height:76px;object-fit:contain;margin-bottom:8px"><h1>JARO</h1><small>${t('team')}</small></div><div class=chips>${ts.map(k=>`<button class="chip ${team===k?'on':''}" onclick="pickT('${k}')">${tl(k)}</button>`).join('')}</div>`;
-  if(team){h+=`<div class=hero style="padding:4px"><small>${t('shirt')}</small></div><div class=shg>${B.jer[team].map(a=>`<button class="sh ${sel===a[0]?'on':''}" onclick="pickS(${a[0]})">${shirt(a[0])}</button>`).join('')}</div>`;
-    if(sel!=null){const x=B.jer[team].find(a=>a[0]===sel);h+=`<div class=card style="margin-top:12px"><small>${x&&x[1]?t('pin'):t('pinN')}</small><input id=pn type=password inputmode=numeric maxlength=4 placeholder="••••" onkeydown="if(event.key==='Enter')login()"><button class=plus onclick="login()">${t('go')}</button></div>`}}
-  return h}
-function hdr(){return `<div class=hdr>${shirt(me,54)}<div><b>${tl(team)} · #${me}</b><br><small>⭐ ${stars} &nbsp;·&nbsp; ${esc(cfg.season)}</small></div></div>`}
-function vTrain(){
-  let h=`<div class=card><div class=big>🔥 ${total()} ${t('trd')}</div><small>${t('pro')}</small></div>`;
-  if(cfg.greet)h+=`<div class="card greet">💬 ${esc(cfg.greet)}</div>`;
-  if(cfg.goal){const hh=teamMin/60,p=Math.min(100,hh/cfg.goal*100);h+=`<div class=card><b>🏆 ${t('goalT')} ${tl(team)}</b><div class=bar><i style="width:${p}%"></i></div><small>${hh.toFixed(1)} / ${cfg.goal} h</small></div>`}
-  cfg.cats.forEach(c=>{
-    const tc=c.lv.reduce((a,l)=>a+l.c,0),dn=c.lv.reduce((a,l)=>a+Math.min(l.c,cnt(c.id,l.l)),0),p=tc?Math.round(dn/tc*100):0;
-    h+=`<div class=card><div class=acc onclick="tg('${c.id}')"><div class=ring style="--p:${p}%"><span>${p}%</span></div><b>${esc(c.n[lg])}</b><span>${open[c.id]?'▴':'▾'}</span></div>`;
-    if(open[c.id])c.lv.forEach(l=>{const n=cnt(c.id,l.l);
-      h+=`<div class="lv ${l.l}"><div class=lh><b>${l.l}</b><small>${n} / ${l.c} ${t('done')} • ${n*l.m} min</small></div><div class=bar><i style="width:${Math.min(100,n/l.c*100)}%"></i></div><div class=bt><button class=plus onclick="logp('${c.id}','${l.l}',${l.m})">+1 ${t('pass')} (${l.m} min)</button><button class=minus onclick="undo('${c.id}','${l.l}',${l.m})">−</button></div></div>`});
-    h+='</div>'});
-  return h}
-function yt(u){const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:''}
-function vDrills(){
-  const left=tm.left||tm.m*60;
-  let h=`<div class=card><b>⏱ Timer</b><div id=clk class=clock>${fmt(left)}</div><div class=stp><button onclick="tmSet(${tm.m}-1)">−</button><b>${tm.m} min</b><button onclick="tmSet(${tm.m}+1)">+</button></div><div class=sp>${[5,7,10].map(x=>`<button onclick="tmSet(${x})">${x} min</button>`).join('')}</div><div class=wr>${t('work')} <input id=tw type=number min=0 value=${tm.w} onchange="tmW()"> ${t('rest')} <input id=tr type=number min=0 value=${tm.r} onchange="tmW()"></div><div class=bt><button class=plus onclick="tmGo()">${tm.run?t('pause'):t('start')}</button><button class=minus style="width:auto;padding:0 14px" onclick="tmRst()">${t('reset')}</button></div></div>`;
-  cfg.cats.forEach(c=>c.ex.forEach(e=>{const id=yt(e[4]);
-    h+=`<div class=card><small>${esc(c.n[lg])}</small><div class=acc style="cursor:default">${e[6]?`<div class=insp style="background-image:url('${esc(e[6])}')"></div>`:''}<div><b>${esc(e[2])}</b><br>${esc(e[3])}${e[5]?`<br><small>${esc(e[5])}${e[7]?': “'+esc(e[7])+'”':''}</small>`:''}</div></div>`;
-    if(id)h+=`<div class=vid><iframe loading=lazy allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}"></iframe></div>`;
-    else if(e[4])h+=`<a class=plus style="margin-top:8px" target=_blank rel=noopener href="${esc(e[4])}">${t('vid')}</a>`;
-    h+='</div>'}));
-  return h}
-function vProg(){
-  const G=+gv('wg',0),d=wmin(0)-wmin(1),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
-  const days=new Set(trn().filter(r=>r[7]==='Klar').map(r=>r[0]));
-  let h=`<div class=card><b>🎯 ${t('wg')}</b><div class=chips>${[1,2,3,4,5,6,7].map(n=>`<button class="chip ${G===n?'on':''}" onclick="sgoal(${n})">${n}</button>`).join('')}</div><div class=big>🔥 ${streak()} <small>${t('sk')} (${t('wk')})</small></div><small>${wdays(0)} / ${G||'–'}</small></div>`;
-  h+=`<div class=card><b>${d>=0?'📈 +'+d+' min '+t('more'):'💪 '+d+' min '+t('less')}</b></div>`;
-  h+=`<div class=card><b>📅 ${t('cal')}</b><div class=cal style="margin-top:8px">${['M','T','O','T','F','L','S'].map(x=>`<div class=h>${x}</div>`).join('')}${Array(off).fill('<div></div>').join('')}${Array.from({length:nd},(_,i)=>`<div class="${days.has(y+'-'+pad(mo+1)+'-'+pad(i+1))?'d':''}">${i+1}</div>`).join('')}</div></div>`;
-  h+=`<div class=card><b>🏅 ${t('ms')}</b>`;
-  cfg.cats.forEach(c=>{if(!c.ms.length)return;h+=`<div style="margin-top:10px"><small>${esc(c.n[lg])}</small>`;
-    c.ms.forEach((x,i)=>{const k=c.id+': '+x,on=rows.filter(r=>r[2]==='Milstolpe'&&r[3]===k).reduce((a,r)=>a+sg(r),0)>0;
-      h+=`<button class="ms ${on?'on':''}" data-k="${esc(k)}" onclick="ms(this,${on})">${esc(x)}</button>`});h+='</div>'});
-  h+='</div>';
-  let ds='';cfg.cats.forEach((c,i)=>c.lv.forEach((l,j)=>{if(l.c&&cnt(c.id,l.l)>=l.c)ds+=`<button class="ms on" onclick="dip(${i},${j})">${l.l} · ${esc(c.n[lg])}</button>`}));
-  return h+`<div class=card><b>📜 ${t('dp')}</b>${ds||`<br><small>${t('lock')}</small>`}</div>`}
-const ms=(b,on)=>logp('Milstolpe',b.dataset.k,0,on?'Ångrad':'Klar',true);
-function shtml(){const q=PR[lg][Math.random()*2|0];
-  return `<div class=modal><div><div class=acc style="cursor:default"><b>${q}</b><button class=minus style="width:auto;padding:0 12px;height:40px" onclick="logp(last.c,last.l,last.m,'Ångrad')">↩ ${t('undo')}</button><button class=minus style="height:40px" onclick="sheet=false;render()">✕</button></div><hr style="border:0;border-top:1px solid var(--ln)"><small>${t('quick')}</small><input id=bd type=number min=1 max=99 placeholder="${t('buddy')}" value="${esc(last.bd)}" onchange="meta()"><div class=sm>${['⚡','💦','🔥'].map((e,i)=>`<button class="${last.ev===e?'on':''}" onclick="setEv('${e}')">${E[lg][i]}</button>`).join('')}</div></div></div>`}
-function finH(){return `<div class=modal><div><b>🎉 ${t('logNow')}</b><select id=fs>${cfg.cats.map(c=>c.lv.map(l=>`<option value="${c.id}|${l.l}|${l.m}">${esc(c.n[lg])} · ${l.l} (${l.m} min)</option>`).join('')).join('')}</select><div class=bt><button class=plus onclick="finLog()">+1 ${t('pass')}</button><button class=minus onclick="fin=false;render()">✕</button></div></div></div>`}
-function dipH(){const c=cfg.cats[dipl[0]],l=c.lv[dipl[1]];return `<div class=modal><div><div class=dip><div class=logo>⚽ FF JARO</div><h2>${t('dp').toUpperCase()}</h2><b style="font-size:20px">${l.l} · ${esc(c.n[lg])}</b><div>${shirt(me,70)}</div><b>${tl(team)} · #${me}</b><p>🔥 ${total()} ${t('trd')}<br>${esc(cfg.season)}</p></div><div class=bt><button class=plus onclick="window.print()">${t('prt')}</button><button class=minus onclick="dipl=null;render()">✕</button></div></div></div>`}
-function nav(){return `<nav>${[['⚽','tr'],['🎬','dr'],['📈','pg']].map((x,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()"><span>${x[0]}</span>${t(x[1])}</button>`).join('')}</nav>`}
-function render(){
-  document.documentElement.dataset.th=th;document.documentElement.lang=['fi','sv','en'][lg];
-  let h=topBar();
-  if(!me)h+=vLogin();else{h+=hdr()+[vTrain,vDrills,vProg][tab]();h+=nav();if(sheet&&last)h+=shtml();if(fin)h+=finH();if(dipl)h+=dipH()}
-  $('#app').innerHTML=h}
-(async()=>{render();
-  try{B=await api('boot');parse();const s=JSON.parse(gv('sess','null'));
-    if(s){team=String(s.team);sel=s.num;pw=s.pin;try{await enter()}catch(e){sv('sess','');team='';sel=null}}}
-  catch(e){err=e.message}
-  render()})();
+const API='https://script.google.com/macros/s/AKfycbymdgx4SeDd11geKaVeQZzZOlooaWDT9UxmjFN5tYEucSKJWY5LBy2CPYkI5gQqY0wO/exec'; // <<< KLISTRA IN DIN GOOGLE APPS SCRIPT-LÄNK HÄR (slutar på /exec). Tom = demoläge.
+const $=s=>document.querySelector(s),LS=localStorage,CK=['TOUCH','BOLL','SPARK','FYS','BRAIN','INSP'];
+const T={team:['Valitse joukkue','Välj lag','Choose team'],shirt:['Valitse pelipaitasi','Välj din tröja','Pick your shirt'],pin:['4-numeroinen PIN','4-siffrig PIN','4-digit PIN'],
+bad:['Väärä PIN','Fel PIN','Wrong PIN'],sel:['valittu','valda','selected'],go:['Jatka','Fortsätt','Continue'],save:['Tallenna','Spara','Save'],
+undo:['Peru','Ångra','Undo'],saved:['Tallennettu!','Sparat!','Saved!'],buddy:['Treenikaveri #','Träningskompis #','Training buddy #'],
+en:['Joukkueen energia','Lagets energi','Team energy'],vs:['viime viikko','förra veckan','last week'],off:['Ei yhteyttä','Ingen anslutning','No connection']};
+const MN=[['Ilo','Joukkuehenki','100 %'],['Glädje','Laganda','100 %'],['Joy','Team spirit','100 %']],MS=['Glädje','Laganda','100 %'];
+let lg=LS.lg!=null?+LS.lg:/^fi/i.test(navigator.language)?0:/^sv/i.test(navigator.language)?1:2;
+let cfg,me,st,tms=[],tsel,pn,gk=0,sel=new Set(),last=+LS.lm||0,dm=20,md=-1,pend,bk;
+const t=k=>T[k][lg],pre=n=>['T','F','G'][lg]+n,esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+document.documentElement.dataset.th=LS.th||'dark';
+const P={touch:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/>',boll:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4z"/>',spark:'<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>',fys:'<path d="M4 9v6M8 7v10M8 12h8M16 7v10M20 9v6"/>',brain:'<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 3 3 3 0 002 3 3 3 0 003 4zM15 4a3 3 0 013 3 3 3 0 012 3 3 3 0 01-2 3 3 3 0 01-3 4z"/>',insp:'<path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/>',gk:'<path d="M7 21V9a2 2 0 014 0V6a2 2 0 014 0v3a2 2 0 014 0v7a5 5 0 01-5 5z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const ico=k=>`<img src="${k}.webp" alt="" onerror="fb(this,'${k}')">`;
+const fb=(e,k)=>{e.outerHTML=svg(k)};
+const shirt=(n,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M30 8L8 22l8 16 12-6v58h44V32l12 6 8-16L70 8q-6 9-20 9T30 8z" fill="#E30613" stroke="#ff6b75" stroke-width="2"/><text x="50" y="62" text-anchor="middle" font-size="${n>9?30:36}" font-weight="900" fill="#fff" font-family="system-ui">${n}</text></svg>`;
+const ring=(k,p)=>{p=Math.min(1,p);return `<div class="rg${p>=1?' gd':''}"><svg viewBox="0 0 44 44"><circle class="bk" cx="22" cy="22" r="20"/><circle class="fg" cx="22" cy="22" r="20" stroke-dasharray="${(p*125.7).toFixed(1)} 126" transform="rotate(-90 22 22)"/></svg><i>${ico(k.toLowerCase())}</i></div>`};
+const DEMO={season:'Demo',greet:'Kämpa, Jaro! 🔴',goal:100,pro:300,teams:{9:[1,3,7,9,10,11],10:[2,4,8]},subs:{}};
+[...CK,'GK'].forEach(k=>DEMO.subs[k]=[['Övning A',''],['Övning B','🟢'],['Övning C','🟡']]);
+async function api(q){
+  if(!API)return q.a=='cfg'?DEMO:(String(q.pin).length==4?{ok:1,mon:{TOUCH:120,BOLL:310,SPARK:40,FYS:200,INSP:10},wk:60,lw:45,streak:3,team:2400}:{ok:0});
+  return (await fetch(API+'?'+new URLSearchParams(q))).json()}
+function send(p){if(!API)return;
+  fetch(API,{method:'POST',body:JSON.stringify(p),keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}).catch(()=>{const q=JSON.parse(LS.jq||'[]');q.push(p);LS.jq=JSON.stringify(q)})}
+function retry(){const q=JSON.parse(LS.jq||'[]');LS.jq='[]';q.forEach(send)}
+function commit(){if(!pend)return;clearTimeout(pend.t);const p=pend.p;pend=null;send(p)}
+addEventListener('pagehide',commit);
+const ov=h=>{$('#ov').innerHTML=h},bn=h=>{$('#bn').innerHTML=h},bar=()=>`<button class="ic" onclick="gl()">${['FI','SV','EN'][lg]}</button><button class="ic" onclick="th()">${LS.th=='light'?'🌙':'☀️'}</button>`;
+function gl(){lg=(lg+1)%3;LS.lg=lg;R()}
+function th(){document.documentElement.dataset.th=LS.th=LS.th=='light'?'dark':'light';R()}
+function R(){$('#app').innerHTML=me&&st?H():L();tr()}
+function L(){return `<div class="top"><img src="logo.png"><b>JARO CHALLENGE</b>${bar()}</div>
+<div class="hero"><img src="logo.png"><h1>JARO</h1><small>${t('team')}</small></div>
+<div class="chips">${tms.map(k=>`<button class="ic${tsel==k?' on':''}" onclick="pt(${k})">${pre(k)}</button>`).join('')}</div>
+${tsel?`<small>${t('shirt')}</small><div class="shg">${cfg.teams[tsel].map(n=>`<button class="sb" onclick="pp(${n})">${shirt(n,70)}</button>`).join('')}</div>`:''}`}
+function pt(k){tsel=k;R()}
+function pp(n){pn=n;ov(`<div class="sht"><img src="logo.png" height="44"><br>${shirt(n,90)}<p>${t('pin')}</p><input id="pi" type="password" inputmode="numeric" maxlength="4" oninput="if(this.value.length==4)lgn(this.value)"><p id="er" class="er"></p></div>`);setTimeout(()=>$('#pi').focus(),60)}
+async function lgn(p){let j;try{j=await api({a:'login',team:tsel,num:pn,pin:p})}catch(e){j={}}
+  if(j.ok){me={team:tsel,num:pn,pin:p};LS.me=JSON.stringify(me);st=j;ov('');R()}else{$('#er').textContent=j.ok===0?t('bad'):t('off');$('#pi').value=''}}
+function out(){delete LS.me;me=st=null;sel.clear();R()}
+const key=(c,i)=>c+'|'+cfg.subs[c][i].join('|');
+function H(){const pr=cfg.pro||300,g=cfg.goal,d=st.wk-st.lw,tp=g?Math.min(1,st.team/(g*60)):0,gw=st.lw?Math.min(100,st.wk/st.lw*100):st.wk?100:8;
+return `<div class="top"><img src="logo.png"><b>JARO</b><button class="ic${gk?' on':''}" onclick="tgk()">🧤 GK</button>${bar()}<button class="ic" onclick="out()">⎋</button></div>
+<div class="card"><div class="pc">${shirt(me.num,58)}<div><img src="logo.png"><br><b>${pre(me.team)} #${me.num}</b></div><span class="fire">🔥 ${st.streak}</span></div>
+<div class="rings">${[...CK,...(gk?['GK']:[])].map(k=>ring(k,(st.mon[k]||0)/pr)).join('')}</div>
+<div class="gh"><i style="width:${gw}%"></i></div><small>${d>=0?'▲ +':'▼ '}${d} min · ${t('vs')}</small></div>
+<div class="card"><small>${t('en')}</small><div class="rx"><i style="width:${tp*100}%"></i></div><small>${(st.team/60).toFixed(1)} h${g?' / '+g+' h':''}</small></div>
+${cfg.greet?`<div class="card">${esc(cfg.greet)}</div>`:''}
+<div class="bg">${gk?(cfg.subs.GK||[]).map((s,i)=>`<button class="ball${sel.has(key('GK',i))?' on':''}" onclick="sat('GK',${i},1)"><span class="bi">${ico('gk')}</span><b>${esc(s[0])}</b></button>`).join(''):
+CK.map((k,i)=>{const n=[...sel].filter(x=>x.startsWith(k+'|')).length;return `<button class="ball" style="animation-delay:${i*.4}s" onclick="orb('${k}')"><span class="bi">${ico(k.toLowerCase())}</span><b>${k}</b>${n?`<u>${n}</u>`:''}</button>`}).join('')}</div>`}
+function tgk(){gk=!gk;R()}
+function tr(){$('#tr').innerHTML=sel.size&&me?`<div class="tray"><b>${sel.size} ${t('sel')}</b>${last?`<button class="ic" onclick="save(last,'','')">⚡ ${last} min</button>`:''}<button class="pr" onclick="dial()">${t('go')} ▶</button></div>`:''}
+function orb(c){const A=cfg.subs[c]||[],n=A.length,S=Math.min(innerWidth-24,380),r=S/2-38;
+ov(`<div class="ob" onclick="if(event.target==this)ov('')"><div class="ot" style="width:${S}px;height:${S}px"><div class="oc">${ico(c.toLowerCase())}</div>${A.map((s,i)=>{const a=i/n*6.283-1.571;return `<button class="sat${sel.has(key(c,i))?' on':''}" style="left:${S/2+r*Math.cos(a)-36}px;top:${S/2+r*Math.sin(a)-36}px" onclick="sat('${c}',${i})">${esc(s[0])}${s[1]?'<br>'+s[1]:''}</button>`}).join('')}</div><button class="pr" onclick="ov('')">✓ ${[...sel].filter(x=>x.startsWith(c+'|')).length||''}</button></div>`)}
+function sat(c,i,g){const k=key(c,i);sel.has(k)?sel.delete(k):sel.add(k);if(!g)orb(c);R()}
+function dial(){dm=last||20;md=-1;
+ov(`<div class="sht"><div class="dw"><svg id="dlw" viewBox="0 0 240 240"><circle class="bk" cx="120" cy="120" r="100" style="stroke-width:12"/><circle id="darc" class="fg" cx="120" cy="120" r="100" style="stroke-width:12" transform="rotate(-90 120 120)"/><circle id="dkn" r="14" fill="#E30613" stroke="#fff" stroke-width="3"/></svg><div class="dc"><b id="dmn"></b><small id="dsp"></small></div></div>
+<div class="row"><input id="bd" type="number" inputmode="numeric" placeholder="${esc(t('buddy'))}">${MN[lg].map((x,i)=>`<button class="mb" onclick="mo(${i})">${['😊','🤝','💯'][i]} ${x}</button>`).join('')}</div>
+<button class="pr" onclick="save(dm,$('#bd').value,md<0?'':MS[md])">${t('save')}</button></div>`);
+const w=$('#dlw');w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);mv(e)};w.onpointermove=e=>{if(e.buttons)mv(e)};up(1)}
+function mv(e){const r=$('#dlw').getBoundingClientRect(),a=Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2)),m=Math.round((a<0?a+6.283:a)/6.283*12)*5||60;
+if(m!=dm){dm=m;navigator.vibrate&&navigator.vibrate(15);up()}}
+function up(f){const a=dm/60*6.283,n=sel.size,b=Math.floor(dm/n),rm=dm-b*n;
+$('#darc').setAttribute('stroke-dasharray',(dm/60*628.3)+' 700');$('#dkn').setAttribute('cx',120+100*Math.sin(a));$('#dkn').setAttribute('cy',120-100*Math.cos(a));
+$('#dmn').textContent=dm+' min';$('#dsp').textContent=n>1?`${dm} / ${n} = ${b} min${rm?' (+'+rm+')':''}`:'';
+if(!f)$('#dmn').animate([{transform:'scale(1.12)'},{transform:'none'}],120)}
+function mo(i){md=md==i?-1:i;document.querySelectorAll('.mb').forEach((b,j)=>b.classList.toggle('on',j==md))}
+function save(m,b,mood){const n=sel.size;if(!n)return;const base=Math.floor(m/n),rem=m-base*n,
+items=[...sel].map((k,i)=>{const p=k.split('|');return [p[0],p[1]+(p[2]?' '+p[2]:''),base+(i?0:rem)]});
+commit();bk=JSON.stringify(st);items.forEach(i=>{st.mon[i[0]]=(st.mon[i[0]]||0)+i[2]});st.wk+=m;st.team+=m;
+pend={p:{team:me.team,num:me.num,pin:me.pin,items,buddy:b,mood},t:setTimeout(()=>{commit();bn('')},4000)};
+last=m;LS.lm=m;sel.clear();ov('');R();bn(`${t('saved')} <button onclick="undo()">${t('undo')}</button>`)}
+function undo(){if(!pend)return;clearTimeout(pend.t);pend=null;st=JSON.parse(bk);bn('');R()}
+(async()=>{try{cfg=await api({a:'cfg'});tms=Object.keys(cfg.teams).map(Number).sort((a,b)=>a-b);
+me=JSON.parse(LS.me||'null');if(me){const j=await api({a:'login',...me});if(j.ok){st=j;tsel=me.team}else me=null}
+R();retry()}catch(e){$('#app').innerHTML=`<div class="hero"><img src="logo.png"><h1>JARO</h1><p>${T.off[lg]}</p></div>`}})();
 </script></body></html>
