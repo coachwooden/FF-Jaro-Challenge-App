@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sv"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d7061f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Jaro Challenge</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Jaro Challenge","short_name":"Jaro","display":"standalone","start_url":".","background_color":"black","theme_color":"red"}'>
+<style>
+:root{--r:#d7061f;--bg:#0f0f12;--card:#1b1b22;--nice:#22c55e;--wow:#f59e0b;--pro:#a855f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:#fff;padding-bottom:70px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#d7061f,#7a0010);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 3px 12px #000a}
+h1{margin:0;font-size:22px;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
+h1 small{font-size:12px;font-weight:400;opacity:.85}
+.bar{height:14px;background:#0006;border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,#ffd000,#22c55e);transition:width .6s}
+#pct{font-size:12px;margin-top:3px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px 10px 0}
+nav button{flex:1;padding:10px 4px;border:0;border-radius:12px;background:var(--card);color:#bbb;font-weight:700;font-size:12px}
+nav button.on{background:#fff;color:var(--r)}
+main{padding:10px}
+.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:14px;color:#ffd0d5}
+.lv{margin:8px 0}.lv b{display:inline-block;padding:2px 10px;border-radius:20px;color:#000;font-size:12px;margin-bottom:6px;background:var(--c)}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.box{width:38px;height:38px;border-radius:10px;border:2px solid #444;background:#26262e;color:#fff;font-size:20px;line-height:1;padding:0;flex:none}
+.on>.box,.box.on{background:var(--c,var(--nice));border-color:#fff;animation:pop .45s;color:#000}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.3);box-shadow:0 0 20px var(--c,#22c55e)}100%{transform:scale(1)}}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 0;font-size:14px}
+textarea,select,input{width:100%;padding:12px;border-radius:12px;border:2px solid #333;background:#26262e;color:#fff;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--r);color:#fff;font-size:16px;font-weight:800;margin-top:10px}
+.mood{display:flex;justify-content:space-between}
+.mood button{font-size:34px;background:none;border:0;opacity:.4;transition:.2s}
+.mood button.on{opacity:1;transform:scale(1.35)}
+#login{padding:30px 16px;text-align:center}
+#login h1{justify-content:center;font-size:34px;margin-bottom:4px}
+#login p{opacity:.8}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(30px);background:#fff;color:#000;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:20;max-width:90%}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#load{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30}
+#load i{width:46px;height:46px;border:5px solid #fff3;border-top-color:var(--r);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 4px;border-bottom:1px solid #333;text-align:left}
+.tw{overflow-x:auto}
+.foot{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#000c;font-size:12px}
+.foot button{background:none;border:0;color:#999;font-size:12px}
+.hide{display:none!important}
+</style></head><body>
+<div id="load"><i></i></div><div id="toast"></div>
+
+<section id="login">
+  <h1>⚽ JARO CHALLENGE</h1>
+  <p>Valitse nimesi / Välj ditt namn</p>
+  <select id="who"></select>
+  <p id="hint"></p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN ••••" autocomplete="off">
+  <button class="btn" id="go">Kirjaudu / Logga in</button>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <h1><span>⚽ <span id="title">JARO</span></span><small id="me"></small></h1>
+    <div class="bar"><i id="fill"></i></div><div id="pct"></div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="main"></main>
+  <div class="foot"><button id="out">⎋ Logga ut / Kirjaudu ulos</button><button id="coach">Tränarvy · Valmentaja</button></div>
+</section>
+
+<script>
+const API='PASTE_WEB_APP_URL_HERE'; // <-- klistra in din Apps Script webbapp-URL
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let U='',P='',season='',rows=[],st={},players=[],tab=0,ids=[];
+const LC={NICE:'var(--nice)',WOW:'var(--wow)',PRO:'var(--pro)'};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function busy(b){$('#load').style.display=b?'flex':'none'}
+async function api(a,d={}){
+  if(API.indexOf('http')!==0)throw new Error('Lägg in webbapp-URL i index.html');
+  let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify({a,...d})})}catch(e){throw new Error('Ingen uppkoppling / Ei yhteyttä')}
+  const j=await r.json();if(!j.ok)throw new Error(j.error);return j;
+}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+
+async function init(){
+  busy(1);
+  try{
+    const [p,c]=await Promise.all([api('players'),api('config')]);
+    players=p.players;rows=c.rows;
+    const s=rows.find(r=>r[0]==='SÄSONG');season=s?(s[1]||s[3]):'Challenge';
+    $('#title').textContent=(s?s[3]:'JARO CHALLENGE').toUpperCase();
+    const w=$('#who');w.innerHTML='';
+    players.forEach(x=>{const o=el('option',0,x.n);o.value=x.n;w.appendChild(o)});
+    hint();
+    const n=load('jc_n'),pn=load('jc_p');
+    if(n&&pn&&players.some(x=>x.n===n)){U=n;P=pn;await enter()}
+  }catch(e){toast(e.message)}
+  busy(0);
+}
+function hint(){const x=players.find(p=>p.n===$('#who').value);
+  $('#hint').textContent=x&&!x.p?'Första gången: välj en egen 4-siffrig PIN / Valitse oma 4-numeroinen PIN':'Skriv din PIN / Kirjoita PIN'}
+$('#who').onchange=hint;
+$('#go').onclick=async()=>{
+  const n=$('#who').value,p=$('#pin').value;
+  if(!/^\d{4}$/.test(p))return toast('PIN = 4 siffror / 4 numeroa');
+  busy(1);
+  try{
+    const x=players.find(q=>q.n===n);
+    if(x&&!x.p){await api('setpin',{name:n,pin:p});x.p=true}
+    U=n;P=p;await enter();
+  }catch(e){toast(e.message)}
+  busy(0);
+};
+async function enter(){
+  const j=await api('state',{name:U,pin:P,season});
+  st=j.st;save('jc_n',U);save('jc_p',P);
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');
+  $('#me').textContent=U;tab=0;render();
+}
+$('#out').onclick=()=>{save('jc_n','');save('jc_p','');location.reload()};
+
+const done=id=>st[id]&&st[id].s==='Klar';
+function prog(){
+  const d=ids.filter(done).length,t=ids.length||1,p=Math.round(d/t*100);
+  $('#fill').style.width=p+'%';$('#pct').textContent=d+' / '+ids.length+'  ·  '+p+' %'+(p===100?'  🏆':'');
+}
+async function log(kat,niv,min,id,s,v){
+  await api('log',{name:U,pin:P,season,kat,niv,min,id,s,v:v||''});
+}
+function box(id,kat,niv,min,color,txt){
+  const b=el('button','box',done(id)?'✓':txt||'');b.style.setProperty('--c',color);
+  if(done(id))b.classList.add('on');
+  b.onclick=async()=>{
+    const on=!done(id);st[id]={s:on?'Klar':'Ångrad'};
+    b.classList.toggle('on',on);b.textContent=on?'✓':txt||'';prog();
+    if(navigator.vibrate&&on)navigator.vibrate(20);
+    try{await log(kat,niv,min,id,st[id].s)}
+    catch(e){st[id]={s:on?'Ångrad':'Klar'};b.classList.toggle('on',!on);b.textContent=!on?'✓':txt||'';prog();toast(e.message)}
+  };
+  return b;
+}
+function item(id,kat,niv,text,color){
+  const w=el('button','item');const b=el('span','box',done(id)?'✓':'');
+  b.style.setProperty('--c',color||'var(--nice)');if(done(id))w.classList.add('on');
+  w.append(b,el('span',0,text));
+  w.onclick=async()=>{
+    const on=!done(id);st[id]={s:on?'Klar':'Ångrad'};w.classList.toggle('on',on);b.textContent=on?'✓':'';prog();
+    try{await log(kat,niv,0,id,st[id].s)}
+    catch(e){st[id]={s:on?'Ångrad':'Klar'};w.classList.toggle('on',!on);b.textContent=!on?'✓':'';prog();toast(e.message)}
+  };
+  return w;
+}
+function render(){
+  ids=[];
+  const R=t=>rows.filter(r=>r[0]===t);
+  const groups=(t)=>{const g={};R(t).forEach(r=>(g[r[1]]=g[r[1]]||[]).push(r));return g};
+  const pass=groups('PASS'),chk=groups('CHECK');
+  const T=['💪 Harjoitus / Träning','✅ Minä osaan / Jag kan','🎉 Katso & Extra'];
+  const nav=$('#tabs');nav.innerHTML='';
+  T.forEach((t,i)=>{const b=el('button',i===tab?'on':'',t);b.onclick=()=>{tab=i;render()};nav.appendChild(b)});
+  const m=$('#main');m.innerHTML='';
+  // build ids for progress (all tabs)
+  Object.values(pass).forEach(a=>a.forEach(r=>{for(let i=1;i<=r[4];i++)ids.push('PASS|'+r[1]+'|'+r[2]+'|'+r[3]+'#'+i)}));
+  R('CHECK').concat(R('MATCH'),R('EXTRA')).forEach(r=>ids.push(r.slice(0,4).join('|')));
+  if(tab===0)Object.keys(pass).forEach(c=>{
+    const card=el('div','card');card.appendChild(el('h2',0,c));
+    pass[c].forEach(r=>{
+      const lv=el('div','lv');const b=el('b',0,r[2]+' · '+r[3]);lv.style.setProperty('--c',LC[r[2]]||'var(--r)');b.style.background=LC[r[2]]||'#fff';lv.appendChild(b);
+      const g=el('div','grid');
+      for(let i=1;i<=r[4];i++)g.appendChild(box('PASS|'+r[1]+'|'+r[2]+'|'+r[3]+'#'+i,c,r[2],r[5],LC[r[2]]||'var(--nice)',i));
+      lv.appendChild(g);card.appendChild(lv);
+    });m.appendChild(card);
+  });
+  if(tab===1)Object.keys(chk).forEach(g=>{
+    const card=el('div','card');card.appendChild(el('h2',0,g));
+    chk[g].forEach(r=>card.appendChild(item(r.slice(0,4).join('|'),g,'Teknikcheck',r[3])));m.appendChild(card);
+  });
+  if(tab===2){
+    const c1=el('div','card');c1.appendChild(el('h2',0,'📺 Katso / Titta på'));
+    R('MATCH').forEach(r=>c1.appendChild(item(r.slice(0,4).join('|'),'Bonus','Match',r[3],'var(--wow)')));
+    R('FRITEXT').forEach(r=>{
+      const id='FRITEXT|'+r[3];c1.appendChild(el('h2',0,r[3]));
+      const ta=el('textarea');ta.rows=2;ta.value=(st[id]&&st[id].v)||'';
+      ta.onchange=async()=>{st[id]={s:'Klar',v:ta.value};try{await log('Bonus','Fritext',0,id,'Klar',ta.value);toast('💾 OK')}catch(e){toast(e.message)}};
+      c1.appendChild(ta);
+    });m.appendChild(c1);
+    const c2=el('div','card');c2.appendChild(el('h2',0,'⭐ Extra'));
+    R('EXTRA').forEach(r=>c2.appendChild(item(r.slice(0,4).join('|'),'Bonus','Extra',r[3],'var(--pro)')));m.appendChild(c2);
+    R('HUMOR').forEach(r=>{
+      const id='HUMOR|'+r[3],c3=el('div','card');c3.appendChild(el('h2',0,'🔥 '+r[3]));
+      const md=el('div','mood');
+      ['😞','😕','😐','🙂','🤩'].forEach((s,i)=>{
+        const b=el('button',(st[id]&&st[id].v==i+1)?'on':'',s);
+        b.onclick=async()=>{st[id]={s:'Klar',v:i+1};[...md.children].forEach((x,j)=>x.classList.toggle('on',j===i));
+          try{await log('Bonus','Humör',0,id,'Klar',String(i+1))}catch(e){toast(e.message)}};
+        md.appendChild(b);
+      });c3.appendChild(md);m.appendChild(c3);
+    });
+  }
+  prog();
+}
+$('#coach').onclick=async()=>{
+  const p=prompt('Tränar-PIN / Valmentajan PIN');if(!p)return;
+  busy(1);
+  try{
+    const j=await api('coach',{pin:p,season});
+    const cats=[...new Set(rows.filter(r=>r[0]==='PASS').map(r=>r[1]))];
+    const m=$('#main');m.innerHTML='';$('#tabs').innerHTML='';
+    const card=el('div','card');card.appendChild(el('h2',0,'🏆 Tränarvy · '+season));
+    const sel=el('select');[['min','Minuter'],['last','Senast aktiv']].forEach(o=>{const x=el('option',0,'Sortera: '+o[1]);x.value=o[0];sel.appendChild(x)});
+    card.appendChild(sel);const tw=el('div','tw');card.appendChild(tw);
+    const back=el('button','btn','← Tillbaka');back.onclick=render;card.appendChild(back);m.appendChild(card);
+    const draw=()=>{
+      const l=j.list.slice().sort((a,b)=>sel.value==='min'?b.min-a.min:(b.lt||0)-(a.lt||0));
+      const t=el('table');
+      const h=el('tr');['#','Spelare','Min'].concat(cats.map((c,i)=>'K'+(i+1)),['Senast']).forEach(x=>h.appendChild(el('th',0,x)));t.appendChild(h);
+      l.forEach((p,i)=>{const r=el('tr');[i+1,p.n,p.min].concat(cats.map(c=>p.cnt[c]||0),[p.last||'–']).forEach(x=>r.appendChild(el('td',0,x)));t.appendChild(r)});
+      tw.innerHTML='';tw.appendChild(t);
+      tw.appendChild(el('p',0,cats.map((c,i)=>'K'+(i+1)+' = '+c.split(' / ')[0]).join(' · ')));
+    };
+    sel.onchange=draw;draw();
+  }catch(e){toast(e.message)}
+  busy(0);
+};
+init();
+</script></body></html>
