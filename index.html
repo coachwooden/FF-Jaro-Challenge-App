@@ -67,7 +67,7 @@ nav .on{color:var(--r);background:#E3061314}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:70;pointer-events:none}#toast.show{opacity:1}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
-const API='PASTE_WEB_APP_URL_HERE'; // <-- klistra in din Apps Script webbapp-URL
+const API='https://script.google.com/macros/s/AKfycbwUTHAYhaFWKrVad-tVkwVKtyLOWi8F3Wh_9gCzSFPVIawXpqYH4sMtA7CIkRpDXOB4/exec'; // <-- klistra in din Apps Script webbapp-URL
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gv=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
