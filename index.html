@@ -1,230 +1,216 @@
 <!DOCTYPE html>
-<html lang="sv"><head>
+<html lang="sv" data-th="light"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d7061f">
+<meta name="theme-color" content="#E30613">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <title>Jaro Challenge</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"Jaro Challenge","short_name":"Jaro","display":"standalone","start_url":".","background_color":"black","theme_color":"red"}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Jaro Challenge","short_name":"Jaro","display":"standalone","start_url":".","background_color":"white","theme_color":"red"}'>
 <style>
-:root{--r:#d7061f;--bg:#0f0f12;--card:#1b1b22;--nice:#22c55e;--wow:#f59e0b;--pro:#a855f7}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:#fff;padding-bottom:70px}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#d7061f,#7a0010);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 3px 12px #000a}
-h1{margin:0;font-size:22px;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
-h1 small{font-size:12px;font-weight:400;opacity:.85}
-.bar{height:14px;background:#0006;border-radius:9px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,#ffd000,#22c55e);transition:width .6s}
-#pct{font-size:12px;margin-top:3px;opacity:.9}
-nav{display:flex;gap:6px;padding:10px 10px 0}
-nav button{flex:1;padding:10px 4px;border:0;border-radius:12px;background:var(--card);color:#bbb;font-weight:700;font-size:12px}
-nav button.on{background:#fff;color:var(--r)}
-main{padding:10px}
-.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px}
-.card h2{margin:0 0 8px;font-size:14px;color:#ffd0d5}
-.lv{margin:8px 0}.lv b{display:inline-block;padding:2px 10px;border-radius:20px;color:#000;font-size:12px;margin-bottom:6px;background:var(--c)}
-.grid{display:flex;flex-wrap:wrap;gap:6px}
-.box{width:38px;height:38px;border-radius:10px;border:2px solid #444;background:#26262e;color:#fff;font-size:20px;line-height:1;padding:0;flex:none}
-.on>.box,.box.on{background:var(--c,var(--nice));border-color:#fff;animation:pop .45s;color:#000}
-@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.3);box-shadow:0 0 20px var(--c,#22c55e)}100%{transform:scale(1)}}
-.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 0;font-size:14px}
-textarea,select,input{width:100%;padding:12px;border-radius:12px;border:2px solid #333;background:#26262e;color:#fff;font-size:16px}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--r);color:#fff;font-size:16px;font-weight:800;margin-top:10px}
-.mood{display:flex;justify-content:space-between}
-.mood button{font-size:34px;background:none;border:0;opacity:.4;transition:.2s}
-.mood button.on{opacity:1;transform:scale(1.35)}
-#login{padding:30px 16px;text-align:center}
-#login h1{justify-content:center;font-size:34px;margin-bottom:4px}
-#login p{opacity:.8}
-#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(30px);background:#fff;color:#000;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:20;max-width:90%}
-#toast.show{opacity:1;transform:translateX(-50%)}
-#load{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30}
-#load i{width:46px;height:46px;border:5px solid #fff3;border-top-color:var(--r);border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 4px;border-bottom:1px solid #333;text-align:left}
-.tw{overflow-x:auto}
-.foot{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#000c;font-size:12px}
-.foot button{background:none;border:0;color:#999;font-size:12px}
-.hide{display:none!important}
-</style></head><body>
-<div id="load"><i></i></div><div id="toast"></div>
-
-<section id="login">
-  <h1>⚽ JARO CHALLENGE</h1>
-  <p>Valitse nimesi / Välj ditt namn</p>
-  <select id="who"></select>
-  <p id="hint"></p>
-  <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN ••••" autocomplete="off">
-  <button class="btn" id="go">Kirjaudu / Logga in</button>
-</section>
-
-<section id="app" class="hide">
-  <header>
-    <h1><span>⚽ <span id="title">JARO</span></span><small id="me"></small></h1>
-    <div class="bar"><i id="fill"></i></div><div id="pct"></div>
-  </header>
-  <nav id="tabs"></nav>
-  <main id="main"></main>
-  <div class="foot"><button id="out">⎋ Logga ut / Kirjaudu ulos</button><button id="coach">Tränarvy · Valmentaja</button></div>
-</section>
-
+:root{--bg:#F4F6F9;--card:#fff;--tx:#111827;--mut:#6b7280;--ln:#e5e7eb;--r:#E30613;--g:#10B981;--a:#F59E0B;--sh:0 4px 16px #1118270f;--out:#dfe3ea}
+[data-th=dark]{--bg:#0B0F17;--card:#151B27;--tx:#F3F4F6;--mut:#9CA3AF;--ln:#263042;--sh:0 4px 16px #0008;--out:#05070b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--out);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding:0 12px 90px;box-shadow:0 0 40px #0003}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 0 8px}
+.lang button,.ic{border:0;background:var(--card);color:var(--mut);font-weight:800;font-size:12px;padding:7px 10px;box-shadow:var(--sh);cursor:pointer}
+.lang button:first-child{border-radius:10px 0 0 10px}.lang button:last-child{border-radius:0 10px 10px 0}
+.lang .on{background:var(--r);color:#fff}.ic{border-radius:10px;margin-left:6px}
+.logo{font-weight:900;letter-spacing:1px;color:var(--r)}
+.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.big{font-size:28px;font-weight:900}small{color:var(--mut)}
+.greet{border-left:5px solid var(--r)}
+.hero{text-align:center;padding:20px 0}.hero h1{margin:0;color:var(--r);font-size:30px;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--r);border-color:var(--r);color:#fff}
+.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sh{background:var(--card);border:2px solid transparent;border-radius:16px;padding:6px;box-shadow:var(--sh);cursor:pointer}.sh.on{border-color:var(--r)}
+.sh i{display:block;font-size:10px;color:var(--mut);font-style:normal}
+input,select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px;margin:6px 0}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hdr b{font-size:18px}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--r);border-radius:9px;transition:width .5s}
+.acc{display:flex;align-items:center;gap:12px;cursor:pointer}.acc b{flex:1}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--r) var(--p),var(--ln) 0);display:grid;place-items:center}
+.ring span{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.lv{border-radius:16px;padding:12px;margin-top:10px;border:2px solid var(--ln)}
+.lv .lh{display:flex;justify-content:space-between;align-items:center}
+.NICE{border-color:var(--g)}.NICE .bar i{background:var(--g)}.NICE b{color:var(--g)}
+.WOW{border-color:var(--a)}.WOW .bar i{background:var(--a)}.WOW b{color:var(--a)}
+.PRO{background:#111827;border:2px solid #111827;border-left:6px solid var(--r);color:#fff}.PRO .bar{background:#374151}.PRO b{color:#fff}.PRO small{color:#9CA3AF}
+.bt{display:flex;gap:8px;margin-top:8px}
+.plus{flex:1;border:0;border-radius:14px;background:var(--r);color:#fff;font-weight:900;font-size:15px;padding:14px;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.plus:active{transform:scale(.97)}
+.minus{width:48px;border:2px solid var(--ln);background:transparent;color:var(--mut);border-radius:14px;font-size:20px;cursor:pointer}
+.NICE .plus{background:var(--g)}.WOW .plus{background:var(--a)}
+.clock{font-size:64px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--g);transition:color .3s}
+.clock.rest{color:#3b82f6}.clock.low{color:var(--r)}
+.stp,.sp{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0}
+.stp button,.sp button{border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer}
+.wr{display:flex;gap:8px;align-items:center;font-size:13px}.wr input{width:70px;padding:8px}
+.insp{width:64px;height:64px;border-radius:50%;background:#ccc center/cover;border:3px solid var(--r);flex:none}
+.vid{position:relative;padding-top:56%;border-radius:14px;overflow:hidden;margin-top:8px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal div{padding:6px 0;border-radius:8px;position:relative}.cal .h{color:var(--mut);font-weight:700}.cal .d::after{content:"";position:absolute;left:50%;bottom:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--r)}
+.ms{display:flex;align-items:center;gap:10px;width:100%;background:none;border:2px solid var(--ln);border-radius:14px;padding:10px;margin-top:8px;color:var(--tx);font-size:14px;text-align:left;cursor:pointer}
+.ms.on{border-color:var(--a);background:#F59E0B22}.ms.on::before{content:"🏅"}.ms::before{content:"⚪"}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-weight:800;font-size:11px;padding:8px 2px;border-radius:12px;cursor:pointer}nav button span{display:block;font-size:20px}
+nav .on{color:var(--r);background:#E3061314}
+.modal{position:fixed;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal>div{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:18px;animation:up .3s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sm{display:flex;gap:8px}.sm button{flex:1;border:2px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:12px;padding:10px 2px;font-size:12px;font-weight:700;cursor:pointer}.sm .on{border-color:var(--r)}
+.dip{text-align:center;border:6px double #C9A227;border-radius:16px;padding:20px;background:linear-gradient(#fffdf2,#fff6d6);color:#111827}.dip h2{margin:4px;color:var(--r)}
+.cf{position:fixed;left:50%;bottom:120px;z-index:60;pointer-events:none}.cf i{position:absolute;width:8px;height:8px;border-radius:2px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:70;pointer-events:none}#toast.show{opacity:1}
+</style></head><body><div id="app"></div><div id="toast"></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbwhGzBqjPVXueGOQpnSEnYfNG65OnQBBRudr8ipMI5Mm-lRQ5sHPYUFo5fDuqnq2SV70Q/exec'; // <-- klistra in din Apps Script webbapp-URL
+const API='PASTE_WEB_APP_URL_HERE'; // <-- klistra in din Apps Script webbapp-URL
 const $=s=>document.querySelector(s);
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let U='',P='',season='',rows=[],st={},players=[],tab=0,ids=[];
-const LC={NICE:'var(--nice)',WOW:'var(--wow)',PRO:'var(--pro)'};
-
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
-function busy(b){$('#load').style.display=b?'flex':'none'}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gv=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lg=+gv('lg',1),th=gv('th','light'),B=null,cfg=null,me=null,pw='',team='',sel=null,rows=[],stars=0,teamMin=0,tab=0,open={},sheet=false,last=null,fin=false,dipl=null,err='';
+let tm={m:5,w:0,r:0,left:0,run:0,iv:null};
+const L={
+tr:['TREENAA','TRÄNA','TRAIN'],dr:['HARJOITUKSET','ÖVNINGAR','DRILLS'],pg:['KEHITYS','UTVECKLING','PROGRESS'],
+team:['Valitse joukkue','Välj lag','Choose team'],shirt:['Valitse pelipaitasi','Välj din tröja','Pick your shirt'],
+pinN:['Valitse 4-numeroinen PIN (ensimmäinen kerta)','Välj en 4-siffrig PIN (första gången)','Choose a 4-digit PIN (first time)'],
+pin:['Anna PIN','Skriv din PIN','Enter your PIN'],go:['Kirjaudu','Logga in','Log in'],out:['Ulos','Logga ut','Log out'],
+trd:['min treenattu','min tränat','min trained'],
+pro:['PRO-taso vastaa kuukausittaista harjoitusmäärää, jolla yltää ammattilaistasolle.','PRO-nivån motsvarar den träningsmängd per månad som krävs för att nå proffsnivå.','PRO level equals the monthly training volume needed to reach pro level.'],
+goalT:['Joukkueen tavoite','Lagmål','Team goal'],done:['valmis','klara','done'],pass:['Harjoitus','Pass','Session'],
+undo:['Kumoa','Ångra','Undo'],quick:['Pikatarkistus (vapaaehtoinen)','Snabbkoll (frivillig)','Quick check (optional)'],
+buddy:['Treenikaveri (paitanro) ⭐','Träningskompis (tröjnummer) ⭐','Training buddy (shirt #) ⭐'],
+work:['Työ (s)','Jobb (s)','Work (s)'],rest:['Lepo (s)','Vila (s)','Rest (s)'],start:['Aloita','Start','Start'],pause:['Tauko','Paus','Pause'],reset:['Nollaa','Nollställ','Reset'],
+logNow:['Aika loppui! Kirjataanko harjoitus?','Tiden är slut! Logga passet?','Time is up! Log the session?'],
+vid:['▶ Katso video','▶ Se video','▶ Watch video'],wg:['Viikkotavoite (treenipäivää)','Veckomål (träningsdagar)','Weekly goal (training days)'],
+sk:['Putki','Streak','Streak'],wk:['vk','v','wk'],ms:['Minä osaan','Jag kan','I can'],dp:['Diplomi','Diplom','Diploma'],
+lock:['🔒 Suorita taso 100 % avataksesi diplomin','🔒 Klara en nivå till 100 % för att låsa upp diplom','🔒 Complete a level to 100% to unlock a diploma'],
+cal:['Treenipäivät','Träningsdagar','Training days'],prt:['Tulosta','Skriv ut','Print'],
+more:['enemmän kuin viime viikolla – jatka samaan!','mer än förra veckan – fortsätt så!','more than last week – keep it up!'],
+less:['viime viikkoon verrattuna – uusi viikko, uusi mahdollisuus!','mot förra veckan – ny vecka, ny chans!','vs last week – new week, new chance!'],
+sess:['Joukkueesi','Ditt lag','Your team']};
+const E=[['⚡ Hyvä fiilis','💦 Raskasta','🔥 Maagista'],['⚡ Pigg/Bra flyt','💦 Tungt/Jobbigt','🔥 Magiskt'],['⚡ Fresh','💦 Tough','🔥 Magical']];
+const PR=[['Hienoa työtä! 💪','Mahtavaa, jatka näin! 🔥'],['Bra jobbat! 💪','Där satt den – kör på! 🔥'],['Great work! 💪','That is how pros do it! 🔥']];
+const t=k=>L[k][lg],tl=k=>['T','F','G'][lg]+k;
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const shirt=(n,z)=>`<svg viewBox="0 0 100 100" width="${z||64}" height="${z||64}"><path d="M30 8 L8 24 L17 44 L28 38 L28 92 L72 92 L72 38 L83 44 L92 24 L70 8 Q50 22 30 8Z" fill="#E30613" stroke="#9b0010" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 8 Q50 22 70 8" fill="none" stroke="#fff" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="${n>9?30:38}" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">${n}</text></svg>`;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
 async function api(a,d={}){
-  if(API.indexOf('http')!==0)throw new Error('Lägg in webbapp-URL i index.html');
-  let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify({a,...d})})}catch(e){throw new Error('Ingen uppkoppling / Ei yhteyttä')}
-  const j=await r.json();if(!j.ok)throw new Error(j.error);return j;
-}
-const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const load=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+  if(API.indexOf('http')!==0)throw new Error('Webbapp-URL saknas i index.html');
+  let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify({a,...d})})}catch(e){throw new Error('Ei yhteyttä / Ingen uppkoppling')}
+  const j=await r.json();if(!j.ok)throw new Error(j.error);return j}
+function parse(){
+  const R=B.rows,I=k=>(R.find(r=>r[0]==='INST'&&r[1]===k)||[])[2];
+  cfg={season:String(I('SÄSONG')||'Summer'),greet:String(I('HÄLSNING')||'').trim(),goal:+I('LAGMÅL')||0,
+  cats:R.filter(r=>r[0]==='KAT').map(k=>({id:k[1],n:[k[3],k[2],k[4]],
+   lv:R.filter(r=>r[0]==='NIVÅ'&&r[1]===k[1]).map(r=>({l:r[2],c:+r[3],m:+r[4]})),
+   ex:R.filter(r=>r[0]==='ÖVNING'&&r[1]===k[1]),ms:R.filter(r=>r[0]==='MILSTOLPE'&&r[1]===k[1]).map(r=>r[2])}))}}
+const A=()=>({team,num:me,pin:pw,season:cfg.season});
+const sg=r=>r[7]==='Klar'?1:-1;
+const cnt=(c,l)=>Math.max(0,rows.filter(r=>r[2]===c&&r[3]===l).reduce((a,r)=>a+sg(r),0));
+const total=()=>Math.max(0,rows.filter(r=>r[2]!=='Milstolpe').reduce((a,r)=>a+sg(r)*r[4],0));
+const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x.getTime()};
+const wkOf=ds=>mon(ds+'T12:00:00'),wkS=o=>{const x=new Date(mon(new Date()));x.setDate(x.getDate()-7*o);return x.getTime()};
+const trn=()=>rows.filter(r=>r[2]!=='Milstolpe');
+const wmin=o=>trn().filter(r=>wkOf(r[0])===wkS(o)).reduce((a,r)=>a+sg(r)*r[4],0);
+const wdays=o=>new Set(trn().filter(r=>r[7]==='Klar'&&wkOf(r[0])===wkS(o)).map(r=>r[0])).size;
+function streak(){const G=+gv('wg',0);if(!G)return 0;let o=wdays(0)>=G?0:1,n=0;while(o<80&&wdays(o)>=G){n++;o++}return n}
+function pulse(){const f=document.createElement('div');f.className='cf';f.innerHTML=Array.from({length:16},(_,i)=>`<i style="--x:${(Math.random()-.5)*260}px;--y:${-60-Math.random()*160}px;background:${['#E30613','#10B981','#F59E0B','#fff'][i%4]}"></i>`).join('');document.body.appendChild(f);setTimeout(()=>f.remove(),1000);if(navigator.vibrate)navigator.vibrate(25)}
 
-async function init(){
-  busy(1);
-  try{
-    const [p,c]=await Promise.all([api('players'),api('config')]);
-    players=p.players;rows=c.rows;
-    const s=rows.find(r=>r[0]==='SÄSONG');season=s?(s[1]||s[3]):'Challenge';
-    $('#title').textContent=(s?s[3]:'JARO CHALLENGE').toUpperCase();
-    const w=$('#who');w.innerHTML='';
-    players.forEach(x=>{const o=el('option',0,x.n);o.value=x.n;w.appendChild(o)});
-    hint();
-    const n=load('jc_n'),pn=load('jc_p');
-    if(n&&pn&&players.some(x=>x.n===n)){U=n;P=pn;await enter()}
-  }catch(e){toast(e.message)}
-  busy(0);
-}
-function hint(){const x=players.find(p=>p.n===$('#who').value);
-  $('#hint').textContent=x&&!x.p?'Första gången: välj en egen 4-siffrig PIN / Valitse oma 4-numeroinen PIN':'Skriv din PIN / Kirjoita PIN'}
-$('#who').onchange=hint;
-$('#go').onclick=async()=>{
-  const n=$('#who').value,p=$('#pin').value;
-  if(!/^\d{4}$/.test(p))return toast('PIN = 4 siffror / 4 numeroa');
-  busy(1);
-  try{
-    const x=players.find(q=>q.n===n);
-    if(x&&!x.p){await api('setpin',{name:n,pin:p});x.p=true}
-    U=n;P=p;await enter();
-  }catch(e){toast(e.message)}
-  busy(0);
-};
-async function enter(){
-  const j=await api('state',{name:U,pin:P,season});
-  st=j.st;save('jc_n',U);save('jc_p',P);
-  $('#login').classList.add('hide');$('#app').classList.remove('hide');
-  $('#me').textContent=U;tab=0;render();
-}
-$('#out').onclick=()=>{save('jc_n','');save('jc_p','');location.reload()};
+async function logp(c,l,m,s,quiet){
+  s=s||'Klar';
+  try{const j=await api('log',{...A(),kat:c,niv:l,min:m,s});
+    rows.push([today(),'',c,l,m,'','',s]);teamMin+=s==='Klar'?m:-m;
+    if(s==='Klar'&&!quiet){last={row:j.row,c,l,m,bd:'',ev:''};sheet=true;pulse()}else{sheet=false;if(!quiet)toast('↩ OK')}
+    render()}catch(e){toast(e.message)}}
+const undo=(c,l,m)=>{if(cnt(c,l)>0)logp(c,l,m,'Ångrad')};
+async function meta(){if(!last)return;const b=$('#bd');if(b)last.bd=b.value;try{await api('meta',{...A(),row:last.row,buddy:last.bd,ev:last.ev})}catch(e){toast(e.message)}}
+const setEv=e=>{last.ev=e;meta().then(()=>render())};
 
-const done=id=>st[id]&&st[id].s==='Klar';
-function prog(){
-  const d=ids.filter(done).length,t=ids.length||1,p=Math.round(d/t*100);
-  $('#fill').style.width=p+'%';$('#pct').textContent=d+' / '+ids.length+'  ·  '+p+' %'+(p===100?'  🏆':'');
-}
-async function log(kat,niv,min,id,s,v){
-  await api('log',{name:U,pin:P,season,kat,niv,min,id,s,v:v||''});
-}
-function box(id,kat,niv,min,color,txt){
-  const b=el('button','box',done(id)?'✓':txt||'');b.style.setProperty('--c',color);
-  if(done(id))b.classList.add('on');
-  b.onclick=async()=>{
-    const on=!done(id);st[id]={s:on?'Klar':'Ångrad'};
-    b.classList.toggle('on',on);b.textContent=on?'✓':txt||'';prog();
-    if(navigator.vibrate&&on)navigator.vibrate(20);
-    try{await log(kat,niv,min,id,st[id].s)}
-    catch(e){st[id]={s:on?'Ångrad':'Klar'};b.classList.toggle('on',!on);b.textContent=!on?'✓':txt||'';prog();toast(e.message)}
-  };
-  return b;
-}
-function item(id,kat,niv,text,color){
-  const w=el('button','item');const b=el('span','box',done(id)?'✓':'');
-  b.style.setProperty('--c',color||'var(--nice)');if(done(id))w.classList.add('on');
-  w.append(b,el('span',0,text));
-  w.onclick=async()=>{
-    const on=!done(id);st[id]={s:on?'Klar':'Ångrad'};w.classList.toggle('on',on);b.textContent=on?'✓':'';prog();
-    try{await log(kat,niv,0,id,st[id].s)}
-    catch(e){st[id]={s:on?'Ångrad':'Klar'};w.classList.toggle('on',!on);b.textContent=!on?'✓':'';prog();toast(e.message)}
-  };
-  return w;
-}
+// Timer
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
+function tmStop(){clearInterval(tm.iv);tm.run=0}
+function tmTick(){tm.left--;const el=tm.m*60-tm.left,c=$('#clk');
+  if(c){c.textContent=fmt(Math.max(0,tm.left));const rest=tm.w&&tm.r&&(el%(tm.w+tm.r))>=tm.w;c.className='clock'+(rest?' rest':'')+(tm.left<=10?' low':'')}
+  if(tm.left<=0){tmStop();tm.left=0;fin=true;if(navigator.vibrate)navigator.vibrate([200,100,200]);render()}}
+function tmGo(){if(tm.run){tmStop()}else{if(!tm.left)tm.left=tm.m*60;tm.run=1;tm.iv=setInterval(tmTick,1000)}render()}
+function tmRst(){tmStop();tm.left=0;render()}
+function tmSet(m){tmStop();tm.m=Math.max(1,Math.min(10,m));tm.left=0;render()}
+function tmW(){tm.w=+$('#tw').value||0;tm.r=+$('#tr').value||0}
+function finLog(){const [c,l,m]=$('#fs').value.split('|');fin=false;logp(c,l,+m)}
+
+function setL(i){lg=i;sv('lg',i);render()}
+function setTh(){th=th==='dark'?'light':'dark';sv('th',th);render()}
+function pickT(k){team=k;sel=null;render()}
+function pickS(n){sel=n;render();const p=$('#pn');if(p)p.focus()}
+async function enter(){const j=await api('state',{team,num:sel,pin:pw,season:cfg.season});rows=j.rows;stars=j.stars;teamMin=j.teamMin;me=sel;sv('sess',JSON.stringify({team,num:me,pin:pw}))}
+async function login(){const p=$('#pn').value;if(!/^\d{4}$/.test(p))return toast('PIN = 4');
+  try{const x=B.jer[team].find(a=>a[0]===sel);if(x&&!x[1]){await api('setpin',{team,num:sel,pin:p});x[1]=true}pw=p;await enter();render()}catch(e){toast(e.message)}}
+function logout(){sv('sess','');me=null;pw='';rows=[];sel=null;render()}
+const tg=id=>{open[id]=!open[id];render()};
+function sgoal(n){sv('wg',n);render()}
+function dip(i,j){dipl=[i,j];render()}
+
+function top(){return `<div class=top><span class=logo>⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
+function vLogin(){
+  if(!B)return `<div class=card>${esc(err)||'⏳'}<button class=plus onclick="location.reload()">↻</button></div>`;
+  const ts=Object.keys(B.jer).sort((a,b)=>a-b);
+  let h=`<div class=hero><h1>JARO</h1><small>${t('team')}</small></div><div class=chips>${ts.map(k=>`<button class="chip ${team===k?'on':''}" onclick="pickT('${k}')">${tl(k)}</button>`).join('')}</div>`;
+  if(team){h+=`<div class=hero style="padding:4px"><small>${t('shirt')}</small></div><div class=shg>${B.jer[team].map(a=>`<button class="sh ${sel===a[0]?'on':''}" onclick="pickS(${a[0]})">${shirt(a[0])}</button>`).join('')}</div>`;
+    if(sel!=null){const x=B.jer[team].find(a=>a[0]===sel);h+=`<div class=card style="margin-top:12px"><small>${x&&x[1]?t('pin'):t('pinN')}</small><input id=pn type=password inputmode=numeric maxlength=4 placeholder="••••" onkeydown="if(event.key==='Enter')login()"><button class=plus onclick="login()">${t('go')}</button></div>`}}
+  return h}
+function hdr(){return `<div class=hdr>${shirt(me,54)}<div><b>${tl(team)} · #${me}</b><br><small>⭐ ${stars} &nbsp;·&nbsp; ${esc(cfg.season)}</small></div></div>`}
+function vTrain(){
+  let h=`<div class=card><div class=big>🔥 ${total()} ${t('trd')}</div><small>${t('pro')}</small></div>`;
+  if(cfg.greet)h+=`<div class="card greet">💬 ${esc(cfg.greet)}</div>`;
+  if(cfg.goal){const hh=teamMin/60,p=Math.min(100,hh/cfg.goal*100);h+=`<div class=card><b>🏆 ${t('goalT')} ${tl(team)}</b><div class=bar><i style="width:${p}%"></i></div><small>${hh.toFixed(1)} / ${cfg.goal} h</small></div>`}
+  cfg.cats.forEach(c=>{
+    const tc=c.lv.reduce((a,l)=>a+l.c,0),dn=c.lv.reduce((a,l)=>a+Math.min(l.c,cnt(c.id,l.l)),0),p=tc?Math.round(dn/tc*100):0;
+    h+=`<div class=card><div class=acc onclick="tg('${c.id}')"><div class=ring style="--p:${p}%"><span>${p}%</span></div><b>${esc(c.n[lg])}</b><span>${open[c.id]?'▴':'▾'}</span></div>`;
+    if(open[c.id])c.lv.forEach(l=>{const n=cnt(c.id,l.l);
+      h+=`<div class="lv ${l.l}"><div class=lh><b>${l.l}</b><small>${n} / ${l.c} ${t('done')} • ${n*l.m} min</small></div><div class=bar><i style="width:${Math.min(100,n/l.c*100)}%"></i></div><div class=bt><button class=plus onclick="logp('${c.id}','${l.l}',${l.m})">+1 ${t('pass')} (${l.m} min)</button><button class=minus onclick="undo('${c.id}','${l.l}',${l.m})">−</button></div></div>`});
+    h+='</div>'});
+  return h}
+function yt(u){const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:''}
+function vDrills(){
+  const left=tm.left||tm.m*60;
+  let h=`<div class=card><b>⏱ Timer</b><div id=clk class=clock>${fmt(left)}</div><div class=stp><button onclick="tmSet(${tm.m}-1)">−</button><b>${tm.m} min</b><button onclick="tmSet(${tm.m}+1)">+</button></div><div class=sp>${[5,7,10].map(x=>`<button onclick="tmSet(${x})">${x} min</button>`).join('')}</div><div class=wr>${t('work')} <input id=tw type=number min=0 value=${tm.w} onchange="tmW()"> ${t('rest')} <input id=tr type=number min=0 value=${tm.r} onchange="tmW()"></div><div class=bt><button class=plus onclick="tmGo()">${tm.run?t('pause'):t('start')}</button><button class=minus style="width:auto;padding:0 14px" onclick="tmRst()">${t('reset')}</button></div></div>`;
+  cfg.cats.forEach(c=>c.ex.forEach(e=>{const id=yt(e[4]);
+    h+=`<div class=card><small>${esc(c.n[lg])}</small><div class=acc style="cursor:default">${e[6]?`<div class=insp style="background-image:url('${esc(e[6])}')"></div>`:''}<div><b>${esc(e[2])}</b><br>${esc(e[3])}${e[5]?`<br><small>${esc(e[5])}${e[7]?': “'+esc(e[7])+'”':''}</small>`:''}</div></div>`;
+    if(id)h+=`<div class=vid><iframe loading=lazy allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}"></iframe></div>`;
+    else if(e[4])h+=`<a class=plus style="margin-top:8px" target=_blank rel=noopener href="${esc(e[4])}">${t('vid')}</a>`;
+    h+='</div>'}));
+  return h}
+function vProg(){
+  const G=+gv('wg',0),d=wmin(0)-wmin(1),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+  const days=new Set(trn().filter(r=>r[7]==='Klar').map(r=>r[0]));
+  let h=`<div class=card><b>🎯 ${t('wg')}</b><div class=chips>${[1,2,3,4,5,6,7].map(n=>`<button class="chip ${G===n?'on':''}" onclick="sgoal(${n})">${n}</button>`).join('')}</div><div class=big>🔥 ${streak()} <small>${t('sk')} (${t('wk')})</small></div><small>${wdays(0)} / ${G||'–'}</small></div>`;
+  h+=`<div class=card><b>${d>=0?'📈 +'+d+' min '+t('more'):'💪 '+d+' min '+t('less')}</b></div>`;
+  h+=`<div class=card><b>📅 ${t('cal')}</b><div class=cal style="margin-top:8px">${['M','T','O','T','F','L','S'].map(x=>`<div class=h>${x}</div>`).join('')}${Array(off).fill('<div></div>').join('')}${Array.from({length:nd},(_,i)=>`<div class="${days.has(y+'-'+pad(mo+1)+'-'+pad(i+1))?'d':''}">${i+1}</div>`).join('')}</div></div>`;
+  h+=`<div class=card><b>🏅 ${t('ms')}</b>`;
+  cfg.cats.forEach(c=>{if(!c.ms.length)return;h+=`<div style="margin-top:10px"><small>${esc(c.n[lg])}</small>`;
+    c.ms.forEach((x,i)=>{const k=c.id+': '+x,on=rows.filter(r=>r[2]==='Milstolpe'&&r[3]===k).reduce((a,r)=>a+sg(r),0)>0;
+      h+=`<button class="ms ${on?'on':''}" data-k="${esc(k)}" onclick="ms(this,${on})">${esc(x)}</button>`});h+='</div>'});
+  h+='</div>';
+  let ds='';cfg.cats.forEach((c,i)=>c.lv.forEach((l,j)=>{if(l.c&&cnt(c.id,l.l)>=l.c)ds+=`<button class="ms on" onclick="dip(${i},${j})">${l.l} · ${esc(c.n[lg])}</button>`}));
+  return h+`<div class=card><b>📜 ${t('dp')}</b>${ds||`<br><small>${t('lock')}</small>`}</div>`}
+const ms=(b,on)=>logp('Milstolpe',b.dataset.k,0,on?'Ångrad':'Klar',true);
+function shtml(){const q=PR[lg][Math.random()*2|0];
+  return `<div class=modal><div><div class=acc style="cursor:default"><b>${q}</b><button class=minus style="width:auto;padding:0 12px;height:40px" onclick="logp(last.c,last.l,last.m,'Ångrad')">↩ ${t('undo')}</button><button class=minus style="height:40px" onclick="sheet=false;render()">✕</button></div><hr style="border:0;border-top:1px solid var(--ln)"><small>${t('quick')}</small><input id=bd type=number min=1 max=99 placeholder="${t('buddy')}" value="${esc(last.bd)}" onchange="meta()"><div class=sm>${['⚡','💦','🔥'].map((e,i)=>`<button class="${last.ev===e?'on':''}" onclick="setEv('${e}')">${E[lg][i]}</button>`).join('')}</div></div></div>`}
+function finH(){return `<div class=modal><div><b>🎉 ${t('logNow')}</b><select id=fs>${cfg.cats.map(c=>c.lv.map(l=>`<option value="${c.id}|${l.l}|${l.m}">${esc(c.n[lg])} · ${l.l} (${l.m} min)</option>`).join('')).join('')}</select><div class=bt><button class=plus onclick="finLog()">+1 ${t('pass')}</button><button class=minus onclick="fin=false;render()">✕</button></div></div></div>`}
+function dipH(){const c=cfg.cats[dipl[0]],l=c.lv[dipl[1]];return `<div class=modal><div><div class=dip><div class=logo>⚽ FF JARO</div><h2>${t('dp').toUpperCase()}</h2><b style="font-size:20px">${l.l} · ${esc(c.n[lg])}</b><div>${shirt(me,70)}</div><b>${tl(team)} · #${me}</b><p>🔥 ${total()} ${t('trd')}<br>${esc(cfg.season)}</p></div><div class=bt><button class=plus onclick="window.print()">${t('prt')}</button><button class=minus onclick="dipl=null;render()">✕</button></div></div></div>`}
+function nav(){return `<nav>${[['⚽','tr'],['🎬','dr'],['📈','pg']].map((x,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()"><span>${x[0]}</span>${t(x[1])}</button>`).join('')}</nav>`}
 function render(){
-  ids=[];
-  const R=t=>rows.filter(r=>r[0]===t);
-  const groups=(t)=>{const g={};R(t).forEach(r=>(g[r[1]]=g[r[1]]||[]).push(r));return g};
-  const pass=groups('PASS'),chk=groups('CHECK');
-  const T=['💪 Harjoitus / Träning','✅ Minä osaan / Jag kan','🎉 Katso & Extra'];
-  const nav=$('#tabs');nav.innerHTML='';
-  T.forEach((t,i)=>{const b=el('button',i===tab?'on':'',t);b.onclick=()=>{tab=i;render()};nav.appendChild(b)});
-  const m=$('#main');m.innerHTML='';
-  // build ids for progress (all tabs)
-  Object.values(pass).forEach(a=>a.forEach(r=>{for(let i=1;i<=r[4];i++)ids.push('PASS|'+r[1]+'|'+r[2]+'|'+r[3]+'#'+i)}));
-  R('CHECK').concat(R('MATCH'),R('EXTRA')).forEach(r=>ids.push(r.slice(0,4).join('|')));
-  if(tab===0)Object.keys(pass).forEach(c=>{
-    const card=el('div','card');card.appendChild(el('h2',0,c));
-    pass[c].forEach(r=>{
-      const lv=el('div','lv');const b=el('b',0,r[2]+' · '+r[3]);lv.style.setProperty('--c',LC[r[2]]||'var(--r)');b.style.background=LC[r[2]]||'#fff';lv.appendChild(b);
-      const g=el('div','grid');
-      for(let i=1;i<=r[4];i++)g.appendChild(box('PASS|'+r[1]+'|'+r[2]+'|'+r[3]+'#'+i,c,r[2],r[5],LC[r[2]]||'var(--nice)',i));
-      lv.appendChild(g);card.appendChild(lv);
-    });m.appendChild(card);
-  });
-  if(tab===1)Object.keys(chk).forEach(g=>{
-    const card=el('div','card');card.appendChild(el('h2',0,g));
-    chk[g].forEach(r=>card.appendChild(item(r.slice(0,4).join('|'),g,'Teknikcheck',r[3])));m.appendChild(card);
-  });
-  if(tab===2){
-    const c1=el('div','card');c1.appendChild(el('h2',0,'📺 Katso / Titta på'));
-    R('MATCH').forEach(r=>c1.appendChild(item(r.slice(0,4).join('|'),'Bonus','Match',r[3],'var(--wow)')));
-    R('FRITEXT').forEach(r=>{
-      const id='FRITEXT|'+r[3];c1.appendChild(el('h2',0,r[3]));
-      const ta=el('textarea');ta.rows=2;ta.value=(st[id]&&st[id].v)||'';
-      ta.onchange=async()=>{st[id]={s:'Klar',v:ta.value};try{await log('Bonus','Fritext',0,id,'Klar',ta.value);toast('💾 OK')}catch(e){toast(e.message)}};
-      c1.appendChild(ta);
-    });m.appendChild(c1);
-    const c2=el('div','card');c2.appendChild(el('h2',0,'⭐ Extra'));
-    R('EXTRA').forEach(r=>c2.appendChild(item(r.slice(0,4).join('|'),'Bonus','Extra',r[3],'var(--pro)')));m.appendChild(c2);
-    R('HUMOR').forEach(r=>{
-      const id='HUMOR|'+r[3],c3=el('div','card');c3.appendChild(el('h2',0,'🔥 '+r[3]));
-      const md=el('div','mood');
-      ['😞','😕','😐','🙂','🤩'].forEach((s,i)=>{
-        const b=el('button',(st[id]&&st[id].v==i+1)?'on':'',s);
-        b.onclick=async()=>{st[id]={s:'Klar',v:i+1};[...md.children].forEach((x,j)=>x.classList.toggle('on',j===i));
-          try{await log('Bonus','Humör',0,id,'Klar',String(i+1))}catch(e){toast(e.message)}};
-        md.appendChild(b);
-      });c3.appendChild(md);m.appendChild(c3);
-    });
-  }
-  prog();
-}
-$('#coach').onclick=async()=>{
-  const p=prompt('Tränar-PIN / Valmentajan PIN');if(!p)return;
-  busy(1);
-  try{
-    const j=await api('coach',{pin:p,season});
-    const cats=[...new Set(rows.filter(r=>r[0]==='PASS').map(r=>r[1]))];
-    const m=$('#main');m.innerHTML='';$('#tabs').innerHTML='';
-    const card=el('div','card');card.appendChild(el('h2',0,'🏆 Tränarvy · '+season));
-    const sel=el('select');[['min','Minuter'],['last','Senast aktiv']].forEach(o=>{const x=el('option',0,'Sortera: '+o[1]);x.value=o[0];sel.appendChild(x)});
-    card.appendChild(sel);const tw=el('div','tw');card.appendChild(tw);
-    const back=el('button','btn','← Tillbaka');back.onclick=render;card.appendChild(back);m.appendChild(card);
-    const draw=()=>{
-      const l=j.list.slice().sort((a,b)=>sel.value==='min'?b.min-a.min:(b.lt||0)-(a.lt||0));
-      const t=el('table');
-      const h=el('tr');['#','Spelare','Min'].concat(cats.map((c,i)=>'K'+(i+1)),['Senast']).forEach(x=>h.appendChild(el('th',0,x)));t.appendChild(h);
-      l.forEach((p,i)=>{const r=el('tr');[i+1,p.n,p.min].concat(cats.map(c=>p.cnt[c]||0),[p.last||'–']).forEach(x=>r.appendChild(el('td',0,x)));t.appendChild(r)});
-      tw.innerHTML='';tw.appendChild(t);
-      tw.appendChild(el('p',0,cats.map((c,i)=>'K'+(i+1)+' = '+c.split(' / ')[0]).join(' · ')));
-    };
-    sel.onchange=draw;draw();
-  }catch(e){toast(e.message)}
-  busy(0);
-};
-init();
+  document.documentElement.dataset.th=th;document.documentElement.lang=['fi','sv','en'][lg];
+  let h=top();
+  if(!me)h+=vLogin();else{h+=hdr()+[vTrain,vDrills,vProg][tab]();h+=nav();if(sheet&&last)h+=shtml();if(fin)h+=finH();if(dipl)h+=dipH()}
+  $('#app').innerHTML=h}
+(async()=>{render();
+  try{B=await api('boot');parse();const s=JSON.parse(gv('sess','null'));
+    if(s){team=String(s.team);sel=s.num;pw=s.pin;try{await enter()}catch(e){sv('sess','');team='';sel=null}}}
+  catch(e){err=e.message}
+  render()})();
 </script></body></html>
