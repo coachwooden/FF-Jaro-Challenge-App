@@ -67,7 +67,7 @@ nav .on{color:var(--r);background:#E3061314}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:70;pointer-events:none}#toast.show{opacity:1}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbwUTHAYhaFWKrVad-tVkwVKtyLOWi8F3Wh_9gCzSFPVIawXpqYH4sMtA7CIkRpDXOB4/exec'; // <-- klistra in din Apps Script webbapp-URL
+const API='PASTE_WEB_APP_URL_HERE'; // <-- klistra in din Apps Script webbapp-URL
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gv=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -154,7 +154,7 @@ const tg=id=>{open[id]=!open[id];render()};
 function sgoal(n){sv('wg',n);render()}
 function dip(i,j){dipl=[i,j];render()}
 
-function top(){return `<div class=top><span class=logo>⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
+function topBar(){return `<div class=top><span class=logo>⚽ JARO CHALLENGE</span><span style="display:flex;align-items:center"><span class=lang>${['FI','SV','EN'].map((x,i)=>`<button class="${i===lg?'on':''}" onclick="setL(${i})">${x}</button>`).join('')}</span><button class=ic onclick="setTh()">${th==='dark'?'☀️':'🌙'}</button>${me?`<button class=ic onclick="logout()">⎋</button>`:''}</span></div>`}
 function vLogin(){
   if(!B)return `<div class=card>${esc(err)||'⏳'}<button class=plus onclick="location.reload()">↻</button></div>`;
   const ts=Object.keys(B.jer).sort((a,b)=>a-b);
@@ -205,7 +205,7 @@ function dipH(){const c=cfg.cats[dipl[0]],l=c.lv[dipl[1]];return `<div class=mod
 function nav(){return `<nav>${[['⚽','tr'],['🎬','dr'],['📈','pg']].map((x,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()"><span>${x[0]}</span>${t(x[1])}</button>`).join('')}</nav>`}
 function render(){
   document.documentElement.dataset.th=th;document.documentElement.lang=['fi','sv','en'][lg];
-  let h=top();
+  let h=topBar();
   if(!me)h+=vLogin();else{h+=hdr()+[vTrain,vDrills,vProg][tab]();h+=nav();if(sheet&&last)h+=shtml();if(fin)h+=finH();if(dipl)h+=dipH()}
   $('#app').innerHTML=h}
 (async()=>{render();
